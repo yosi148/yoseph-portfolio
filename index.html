@@ -294,11 +294,11 @@ footer .soc svg{width:18px;height:18px}
 .bub svg{width:18px;height:18px;color:#9a6c14;flex:none}
 #buddy.say .bub,#buddy:hover .bub,#buddy:focus-visible .bub{transform:none}
 @media(max-width:520px){#buddy{width:74px;height:92px}.bub{right:60px;bottom:66px;font-size:13px}#buddy.l .bub{left:60px}}
-#ai{position:fixed;inset:0;z-index:96;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;background:radial-gradient(60% 50% at 50% 45%,#3a2610,#0a0806 70%);text-align:center}
+#ai{position:fixed;inset:0;z-index:96;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:84px 20px 24px;overflow-y:auto;background:radial-gradient(60% 50% at 50% 45%,#3a2610,#0a0806 70%);text-align:center}
 #ai.on{display:flex;animation:fade .35s}
 .vh{position:absolute;top:22px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px}
 .vh b{font:800 18px var(--disp);font-stretch:115%}.vh small{color:var(--dim);font-size:13px}
-.orbv{position:relative;width:min(56vw,240px);aspect-ratio:1;display:grid;place-items:center}
+.orbv{position:relative;width:min(44vw,200px,26svh);aspect-ratio:1;display:grid;place-items:center}
 .orbv .core{width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6dc,#f1d28a 30%,#c08c2e 65%,#6e4716);box-shadow:0 0 80px -6px #d4a64aaa;transform:scale(calc(1 + var(--lv,0)*.25));transition:transform .08s}
 .orbv i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #f1d28a55}
 #ai[data-s=listening] .orbv i{animation:ping 1.6s infinite}#ai[data-s=listening] .orbv i:nth-child(2){animation-delay:.5s}#ai[data-s=listening] .orbv i:nth-child(3){animation-delay:1s}
@@ -315,6 +315,13 @@ footer .soc svg{width:18px;height:18px}
 #v-end{background:#ff3b30;border-color:#ff3b30;color:#fff;width:72px;height:72px}
 #v-mute[aria-pressed=true]{background:var(--ink);color:#1a1206}
 .vlang{display:flex;border:1px solid #f5efe333;border-radius:999px;padding:3px}
+.verr{color:#ff8a7a;font-size:13px;max-width:520px;min-height:1em}
+.vtype{display:flex;gap:8px;width:min(460px,100%);padding:0;border:0;background:none;border-radius:0;max-width:none;margin:0}
+.vtype input{flex:1;min-height:48px;border-radius:999px;padding:0 18px;background:#0000004d;border:1px solid #f5efe333;color:var(--ink);font:16px var(--body)}
+.vtype input:focus{outline:none;border-color:var(--gold)}
+.vtype button{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,#f1d28a,#a9781f);color:#1a1206;display:grid;place-items:center;cursor:pointer}
+.vtype svg{width:20px;height:20px}
+.orbv{cursor:pointer}
 .vlang button{background:none;border:0;color:var(--dim);font:600 13px var(--body);min-height:38px;min-width:52px;border-radius:999px;cursor:pointer}
 .vlang button[aria-pressed=true]{background:var(--gold);color:#1a1206}
 
@@ -534,6 +541,8 @@ footer .soc svg{width:18px;height:18px}
   <div class="vstate" id="v-state" role="status"></div>
   <div class="cap you" id="v-you"></div>
   <div class="cap" id="v-cap" aria-live="polite"></div>
+  <div class="verr" id="v-err" role="status"></div>
+  <form class="vtype" id="v-form"><input id="v-text" autocomplete="off" aria-label="Type your question"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button></form>
   <div class="vlang" role="group" aria-label="Conversation language"><button id="v-en" aria-pressed="true">English</button><button id="v-am" aria-pressed="false">አማርኛ</button></div>
   <div class="vbar">
     <button id="v-mute" aria-pressed="false" aria-label="Mute microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -722,8 +731,8 @@ tr.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault()
 /* ===== Live voice assistant: listen -> /api/chat (Gemini) -> speak -> listen again ===== */
 const ai=$('ai'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let VL=L,hist=[],live=false,muted=false,rec=null,busy=false;
-const VT={en:{listen:'Listening…',think:'Thinking…',speak:'Speaking…',muted:'Microphone muted',hi:"Hi! I'm Yoseph's assistant. Ask me anything about his design and AI video work.",off:"I'm not connected yet. I go live once this site is hosted. For now, message Yoseph on Telegram at hustler designs.",err:"Sorry, something went wrong on my side. Please message Yoseph on Telegram.",nomic:"Voice isn't supported in this browser. Please open the site in Chrome or Safari, or message Yoseph on Telegram: @hustlerdesigns",deny:'Please allow microphone access to talk with me.'},
- am:{listen:'እያዳመጥኩ ነው…',think:'እያሰብኩ ነው…',speak:'እየተናገርኩ ነው…',muted:'ማይክሮፎኑ ጠፍቷል',hi:'ሰላም! የዮሴፍ ረዳት ነኝ። ስለ ዲዛይንና የAI ቪዲዮ ስራዎቹ ማንኛውንም ይጠይቁኝ።',off:'ገና አልተገናኘሁም። ድረ-ገጹ ኦንላይን ሲወጣ እሰራለሁ። ለጊዜው ዮሴፍን በቴሌግራም ያግኙ።',err:'ይቅርታ፣ ችግር ተፈጥሯል። እባክዎ ዮሴፍን በቴሌግራም ያግኙ።',nomic:'ይህ ብሮውዘር ድምፅ አይደግፍም። እባክዎ Chrome ወይም Safari ይጠቀሙ፣ ወይም ዮሴፍን በቴሌግራም ያግኙ፦ @hustlerdesigns',deny:'ለማውራት እባክዎ ማይክሮፎኑን ይፍቀዱ።'}};
+const VT={en:{listen:'Listening…',think:'Thinking…',speak:'Speaking…',muted:'Microphone muted',hi:"Hi! I'm Yoseph's assistant. Ask me anything about his design and AI video work.",typeq:'Or type your question…',off:"I'm not connected yet. I go live once this site is hosted. For now, message Yoseph on Telegram at hustler designs.",err:"Sorry, something went wrong on my side. Please message Yoseph on Telegram.",nomic:"Voice isn't supported in this browser. Type your question below.",deny:'Please allow microphone access to talk with me.'},
+ am:{listen:'እያዳመጥኩ ነው…',think:'እያሰብኩ ነው…',speak:'እየተናገርኩ ነው…',muted:'ማይክሮፎኑ ጠፍቷል',hi:'ሰላም! የዮሴፍ ረዳት ነኝ። ስለ ዲዛይንና የAI ቪዲዮ ስራዎቹ ማንኛውንም ይጠይቁኝ።',typeq:'ወይም ጥያቄዎን ይጻፉ…',off:'ገና አልተገናኘሁም። ድረ-ገጹ ኦንላይን ሲወጣ እሰራለሁ። ለጊዜው ዮሴፍን በቴሌግራም ያግኙ።',err:'ይቅርታ፣ ችግር ተፈጥሯል። እባክዎ ዮሴፍን በቴሌግራም ያግኙ።',nomic:'ይህ ብሮውዘር ድምፅ አይደግፍም። ጥያቄዎን ከታች ይጻፉ።',deny:'ለማውራት እባክዎ ማይክሮፎኑን ይፍቀዱ።'}};
 const st=(k,txt)=>{ai.dataset.s=k;$('v-state').textContent=txt??(VT[VL][k==='listening'?'listen':k==='thinking'?'think':k==='speaking'?'speak':'']||'')};
 function setVL(l){VL=l;$('v-en').setAttribute('aria-pressed',l==='en');$('v-am').setAttribute('aria-pressed',l==='am');if(rec){try{rec.abort()}catch(e){}}}
 $('v-en').onclick=()=>setVL('en');$('v-am').onclick=()=>setVL('am');
@@ -733,19 +742,23 @@ function speakOut(t){return new Promise(res=>{$('v-cap').textContent=t;if(!windo
     st('speaking');u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,Math.max(4000,t.length*90))}catch(e){res()}})}
 function listen(){if(!live||muted||busy)return;try{rec=new SR();rec.lang=VL==='am'?'am-ET':'en-US';rec.interimResults=true;rec.continuous=false;
   let final='';rec.onresult=e=>{let t='';for(const r of e.results){t+=r[0].transcript;if(r.isFinal)final=t}$('v-you').textContent=t};
-  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('v-cap').textContent=VT[VL].deny;live=false;st('idle','')}};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('v-cap').textContent=VT[VL].deny;live=false;st('idle','')}else if(e.error==='network'||e.error==='language-not-supported'){$('v-err').textContent='⚠ Voice input: '+e.error+'. You can type below.';live=false;st('idle','')}};
   rec.onend=()=>{rec=null;if(!live)return;if(final.trim())turn(final.trim());else setTimeout(listen,250)};
   st('listening');rec.start()}catch(e){setTimeout(listen,600)}}
-async function turn(q){busy=true;st('thinking');hist.push({role:'user',text:q});let a;
+async function turn(q){busy=true;st('thinking');$('v-err').textContent='';$('v-you').textContent=q;hist.push({role:'user',text:q});let a,keepLive=live;
   try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10),lang:VL,voice:true})});
-    if(!r.ok)throw new Error([500,502].includes(r.status)?'err':'off');const d=await r.json();a=String(d.reply||'').trim()||VT[VL].err;hist.push({role:'model',text:a})}
-  catch(e){a=e.message==='err'?VT[VL].err:VT[VL].off;live=e.message==='err'}
-  await speakOut(a);busy=false;$('v-you').textContent='';if(live)listen();else st('idle','')}
-async function start(){setVL(L);ai.classList.add('on');document.body.style.overflow='hidden';hist=[];$('v-you').textContent='';
-  if(!SR){$('v-cap').textContent=VT[VL].nomic;st('idle','');return}
+    let d={};try{d=await r.json()}catch(x){}
+    if(!r.ok){$('v-err').textContent='⚠ '+(d.detail||d.error||('Error '+r.status));throw new Error(r.status===404?'off':'err')}
+    a=String(d.reply||'').trim()||VT[VL].err;hist.push({role:'model',text:a})}
+  catch(e){if(!$('v-err').textContent)$('v-err').textContent='⚠ '+(e.message==='off'?'Assistant server not found':'Network problem');a=e.message==='off'?VT[VL].off:VT[VL].err;hist.pop()}
+  await speakOut(a);busy=false;if(live&&keepLive)listen();else st('idle','')}
+async function start(){setVL(L);$('v-text').placeholder=VT[VL].typeq;$('v-err').textContent='';ai.classList.add('on');document.body.style.overflow='hidden';hist=[];$('v-you').textContent='';
+  if(!SR){$('v-cap').textContent=VT[VL].hi;$('v-err').textContent=VT[VL].nomic;st('idle','');return}
   live=true;await speakOut(VT[VL].hi);if(live)listen()}
 function stop(){live=false;try{rec&&rec.abort()}catch(e){}try{speechSynthesis.cancel()}catch(e){}ai.classList.remove('on');document.body.style.overflow='';st('idle','')}
 $('buddy').onclick=start;
+$('v-form').onsubmit=e=>{e.preventDefault();const t=$('v-text').value.trim();if(!t||busy)return;$('v-text').value='';try{rec&&rec.abort()}catch(x){}turn(t)};
+document.querySelector('.orbv').onclick=()=>{if(!busy&&SR){live=true;muted=false;$('v-mute').setAttribute('aria-pressed',false);listen()}};
 /* buddy: pops out of the intro folder, perches on Yoseph's shoulder, leaps down to roam when you scroll, jumps back up at the top */
 {const bd=$('buddy');let x=innerWidth-120,y=innerHeight-140,tx=x,face=-1,last=performance.now(),idle=0,speed=70,ly=scrollY,mode='hidden',jump=null,pt=0;
  const BW=()=>bd.offsetWidth,BH=()=>bd.offsetHeight,ground=()=>innerHeight-BH()-12,W=()=>innerWidth-BW()-8;

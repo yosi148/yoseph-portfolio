@@ -101,7 +101,7 @@ async function sendLead(l) {
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return res.status(500).json({ error: "Missing GEMINI_API_KEY" });
+  if (!key) return res.status(500).json({ error: "Missing GEMINI_API_KEY", detail: "GEMINI_API_KEY is not set in Vercel (or the site was not redeployed after adding it)." });
 
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
@@ -121,7 +121,11 @@ export default async function handler(req, res) {
         generationConfig: { temperature: 0.5, maxOutputTokens: 500 }
       })
     });
-    if (!r.ok) { console.error(await r.text()); return res.status(502).json({ error: "Gemini error" }); }
+    if (!r.ok) {
+      const t = await r.text(); console.error(t);
+      let detail = t; try { detail = JSON.parse(t).error.message; } catch (e) {}
+      return res.status(502).json({ error: "Gemini error", detail: `${r.status} ${String(detail).slice(0, 200)}` });
+    }
     const data = await r.json();
     let reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim() || "";
     const m = reply.match(/\[\[LEAD\|([^\]]*)\]\]/);
@@ -133,6 +137,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ reply });
   } catch (e) {
     console.error(e);
-    return res.status(500).json({ error: "Server error" });
+    return res.status(500).json({ error: "Server error", detail: String(e && e.message || e).slice(0, 200) });
   }
 }
