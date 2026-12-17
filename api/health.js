@@ -10,11 +10,13 @@ export default async function handler(req, res) {
   };
   if (req.query && req.query.test && process.env.GEMINI_API_KEY) {
     try {
+      const t0 = Date.now();
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Say OK" }] }] })
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Say OK" }] }], generationConfig: { maxOutputTokens: 256, thinkingConfig: { thinkingLevel: "low" } } })
       });
       const t = await r.text();
+      out.seconds = ((Date.now() - t0) / 1000).toFixed(1);
       out.gemini_test = r.ok ? "OK" : `${r.status} ${(() => { try { return JSON.parse(t).error.message } catch (e) { return t.slice(0, 200) } })()}`;
     } catch (e) { out.gemini_test = "Network error: " + e.message; }
   }

@@ -112,15 +112,17 @@ export default async function handler(req, res) {
     if (!contents.length || contents[contents.length - 1].role !== "user")
       return res.status(400).json({ error: "No question" });
 
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 25000);
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: "POST",
+      method: "POST", signal: ctl.signal,
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         system_instruction: { parts: [{ text: SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Use 1 to 2 short, natural sentences. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + (body.lang === "am" ? "\nThe visitor chose Amharic: reply in Amharic." : "") }] },
         contents,
-        generationConfig: { temperature: 0.5, maxOutputTokens: 500 }
+        generationConfig: { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } }
       })
     });
+    clearTimeout(timer);
     if (!r.ok) {
       const t = await r.text(); console.error(t);
       let detail = t; try { detail = JSON.parse(t).error.message; } catch (e) {}
@@ -137,6 +139,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ reply });
   } catch (e) {
     console.error(e);
+    if (e && e.name === "AbortError") return res.status(504).json({ error: "Timeout", detail: "Gemini took longer than 25 seconds to answer." });
     return res.status(500).json({ error: "Server error", detail: String(e && e.message || e).slice(0, 200) });
   }
 }
