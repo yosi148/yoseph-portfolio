@@ -579,7 +579,7 @@ stats:[['2,000+','Social media designs'],['50+','AI videos'],['3+ yrs','Social m
 steps:[['Brief','You tell me the goal, the audience and the deadline.'],['Create','I design and generate, and show you drafts early.'],['Deliver','You get final files sized and ready to post.']],
 soon:'Video coming soon',open:'Tap to watch',vnote:'Real AI ads made for Feres Transport, Addis Ababa.',
 need:'Link not added yet. Use the form below for now.',
-sent:'Message copied. Paste it into Telegram to send.',fill:'Please fill in all three fields.',sending:'Sending…',done:"Thank you! Your message reached Yoseph. He'll reply soon."},
+sent:'Message copied. Paste it into Telegram to send.',fill:'Please fill in all three fields.',sending:'Sending…',done:"Sent ✓ Thank you! Yoseph will contact you soon.",fail:'Sorry, it did not send. Please try again, or message @hustlerdesigns on Telegram.'},
 am:{skip:'ዝለል',n1:'ቪዲዮዎች',n2:'ዲዛይኖች',n3:'ስለ እኔ',n4:'ያግኙኝ',tgs:'ቴሌግራም',tag:'ለአዲስ ስራ ዝግጁ ነኝ',role:'የሶሻል ሚዲያ ዲዛይነርና የAI ቪዲዮ ፈጣሪ',fa1:'አዲስ አበባ',fa2:'አማርኛና እንግሊዝኛ',fa3:'ፈረስ ትራንስፖርት · Desk SMS',of:'/',
 h1:'<span class="ln">የሶሻል <i class="pill" style="background-image:url(img/d09.webp)"></i> ሚዲያ</span><span class="ln">ዲዛይንና <i class="pill p2"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></i></span><span class="ln gd">የAI ቪዲዮ <i class="pill p3"></i></span>',hsub:'ለኢትዮጵያ ብራንዶች ስክሮሉን የሚያስቆሙ ስራዎች።',sub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች፣ በአማርኛና በእንግሊዝኛ።',
 b1:'ስራዎቼን ይመልከቱ',b2:'በቴሌግራም ያግኙኝ',bd:'ፈረስ ትራንስፖርት · Desk',scr:'ወደ ታች',k1:'AI ቪዲዮ',h2v:'የAI ቪዲዮ ማስታወቂያዎች',
@@ -593,7 +593,7 @@ stats:[['2,000+','የሶሻል ሚዲያ ዲዛይኖች'],['50+','የAI ቪዲ�
 steps:[['ሀሳብ','ግቡን፣ ተመልካቹንና የጊዜ ገደቡን ይነግሩኛል።'],['መስራት','ዲዛይን አደርጋለሁ፣ ረቂቁንም ቀድሜ አሳይዎታለሁ።'],['ማድረስ','ለመለጠፍ ዝግጁ የሆኑ ፋይሎችን ይረከባሉ።']],
 soon:'ቪዲዮው በቅርቡ ይገባል',open:'ለማየት ይንኩ',vnote:'ለፈረስ ትራንስፖርት የተሰሩ እውነተኛ የAI ማስታወቂያዎች።',
 need:'ሊንኩ ገና አልገባም። ለጊዜው ከታች ያለውን ፎርም ይጠቀሙ።',
-sent:'መልዕክቱ ተቀድቷል። ቴሌግራም ላይ ለጥፈው ይላኩ።',fill:'እባክዎ ሶስቱንም ይሙሉ።',sending:'እየላከ ነው…',done:'እናመሰግናለን! መልዕክትዎ ለዮሴፍ ደርሷል። በቅርቡ ይመልስልዎታል።'}};
+sent:'መልዕክቱ ተቀድቷል። ቴሌግራም ላይ ለጥፈው ይላኩ።',fill:'እባክዎ ሶስቱንም ይሙሉ።',sending:'እየላከ ነው…',done:'ተልኳል ✓ እናመሰግናለን! ዮሴፍ በቅርቡ ያገኝዎታል።',fail:'ይቅርታ፣ አልተላከም። እባክዎ እንደገና ይሞክሩ ወይም በቴሌግራም @hustlerdesigns ያግኙ።'}};
 const CAT={en:{'Ride-hailing':'Ride-hailing','Concept':'Concept ads','Tech':'Tech','Thumbnails':'Thumbnails'},am:{'Ride-hailing':'ራይድ','Concept':'ሀሳብ ያላቸው','Tech':'ቴክ','Thumbnails':'ታምኔሎች'}};
 const ICONS=['<path d="M4 5h16v11H8l-4 4z"/>','<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>','<path d="M4 12l5 5L20 6"/>'];
 
@@ -691,14 +691,13 @@ $('len').onclick=()=>setL('en');$('lam').onclick=()=>setL('am');
 
 /* ---- form ---- */
 $('form').addEventListener('submit',async e=>{
-  e.preventDefault();const f=e.target,n=$('fname').value.trim(),c=$('fcontact').value.trim(),m=$('fbody').value.trim();
+  e.preventDefault();const f=e.target,btn=f.querySelector('button[type=submit]'),n=$('fname').value.trim(),c=$('fcontact').value.trim(),m=$('fbody').value.trim();
   if(!n||!c||!m){$('fmsg').textContent=T[L].fill;return}
-  $('fmsg').textContent=T[L].sending;
+  $('fmsg').textContent=T[L].sending;btn.disabled=true;
   try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,contact:c,message:m,lang:L})});
-    if(!r.ok)throw 0;$('fmsg').textContent=T[L].done;f.reset();return}catch(err){}
-  try{await navigator.clipboard.writeText(`Hi Yoseph, I'm ${n} (${c}).\n\n${m}`)}catch(x){}
-  $('fmsg').textContent=T[L].sent;
-  if(LINKS.telegram){const a=document.createElement('a');a.href='https://t.me/'+LINKS.telegram;a.target='_blank';a.rel='noopener';a.click()}
+    if(!r.ok)throw 0;$('fmsg').textContent=T[L].done;f.reset()}
+  catch(err){$('fmsg').textContent=T[L].fail}
+  btn.disabled=false;
 });
 
 /* ---- design carousel: coverflow, arrows, drag, keys ---- */
