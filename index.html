@@ -458,6 +458,54 @@ footer .soc svg{width:18px;height:18px}
   .p-stats{gap:14px}.p-stats div{padding-right:14px}.p-stats b{font-size:17px}
   .p-scroll{display:none}
 }
+
+/* ---------- HERO v5 (clean editorial + framed portrait) ---------- */
+#hero.h4{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#0a0806!important;padding:110px 0 60px}
+.q-bg{position:absolute;inset:0;background:radial-gradient(50% 60% at 78% 45%,#3d2a12 0%,transparent 70%),radial-gradient(40% 50% at 10% 90%,#1e150a,transparent 70%);pointer-events:none}
+.q-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f5efe308 1px,transparent 1px) 0 0/calc(100%/12) 100%;mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.q-wrap{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center}
+.q-tag{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid #f5efe324;background:#ffffff08;font-size:13px;color:#d8ccb4;margin-bottom:28px}
+.q-tag i{width:7px;height:7px;border-radius:50%;background:#7ee08a;box-shadow:0 0 0 4px #7ee08a22}
+.q-title{margin:0;font:700 clamp(34px,3.9vw,60px)/1.08 var(--disp)!important;font-stretch:104%!important;letter-spacing:-.03em;color:var(--ink)}
+.q-title .ln{display:block}
+@media(min-width:901px){.q-title .ln{white-space:nowrap}}
+.q-title .gd .w>span{color:transparent;background:linear-gradient(90deg,#f6dc98,#d4a64a);-webkit-background-clip:text;background-clip:text}
+.q-title em{font:400 1.12em Sign,cursive;font-style:normal;color:#f1d28a;letter-spacing:0;margin-left:.08em}
+:lang(am) .q-title{font-stretch:100%!important;line-height:1.22!important;font-size:clamp(32px,4vw,60px)!important}
+.q-sub{margin-top:24px;max-width:44ch;font-size:17px;line-height:1.65;color:#cfc3ad}
+.q-cta{display:flex;align-items:center;flex-wrap:wrap;gap:26px;margin-top:34px}
+.q-btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;text-decoration:none;font:600 15px var(--body);color:#1a1206;background:#f1d28a;transition:transform .3s,background .3s}
+.q-btn:hover{transform:translateY(-2px);background:#f6dc98}
+.q-link{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:500 15px var(--body)}
+.q-link i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid #f5efe340;transition:border-color .3s,background .3s}
+.q-link:hover i{border-color:#f1d28a;background:#f1d28a14}.q-link svg{width:15px;height:15px;margin-left:2px}
+.q-stats{display:flex;gap:0;margin:56px 0 0;padding-top:26px;border-top:1px solid #f5efe31a;max-width:520px}
+.q-stats div{flex:1;padding-right:20px}.q-stats div+div{padding-left:22px;border-left:1px solid #f5efe31a}
+.q-stats dt{font:700 clamp(24px,2.4vw,32px)/1 var(--disp);font-stretch:112%;letter-spacing:-.02em}
+.q-stats dd{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.q-card{position:relative;margin:0;justify-self:end;width:min(100%,440px)}
+.q-frame{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#2a1d0d,#120d07);border:1px solid #f1d28a33;box-shadow:0 50px 90px -40px #000,0 0 0 8px #ffffff05}
+.q-glow{position:absolute;left:50%;top:30%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f1d28a66,#d4a64a1f 40%,transparent 65%)}
+#hero.h4 .me2{position:absolute;left:50%;top:-6%;width:118%;height:auto;max-width:none;transform:translateX(-50%);-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 20px 40px #000a)}
+.q-cap{position:absolute;left:16px;right:16px;bottom:16px;padding:14px 18px;border-radius:18px;background:#0d0a07b8;border:1px solid #f5efe31f;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;gap:2px}
+.q-cap b{font:700 17px var(--disp);font-stretch:112%}.q-cap span{font-size:12.5px;color:var(--dim)}
+.q-chip{position:absolute;left:-46px;top:16%;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:18px;background:#16110be6;border:1px solid #f5efe324;backdrop-filter:blur(12px);box-shadow:0 24px 40px -18px #000;z-index:3}
+.q-chip img{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.q-chip b{display:block;font:700 15px var(--disp)}.q-chip span{font-size:12px;color:var(--dim)}
+.q-sign{position:absolute;right:-34px;top:-54px;width:230px;height:auto;overflow:visible;z-index:3;pointer-events:none;transform:rotate(-8deg)}
+.q-sign text{font:400 150px Sign,cursive;fill:none;stroke:#f1d28a;stroke-width:1.8;stroke-dasharray:1400;stroke-dashoffset:1400}
+#hero.live .q-sign text{animation:sign 2.4s .8s cubic-bezier(.6,0,.3,1) forwards}
+#hero.h4 .me2{opacity:0;translate:0 24px;transition:opacity .9s .2s,translate 1.1s .2s cubic-bezier(.2,.8,.2,1)}
+#hero.h4.live .me2{opacity:1;translate:0 0}
+@media(max-width:900px){
+  #hero.h4{padding:96px 0 48px;align-items:flex-start}
+  .q-wrap{grid-template-columns:1fr;gap:40px}
+  .q-card{justify-self:center;width:min(86vw,380px);order:-1}
+  .q-chip{left:-14px;top:auto;bottom:96px}
+  .q-sign{right:-10px;top:-40px;width:170px}
+  .q-title{font-size:clamp(34px,9.6vw,52px)!important}
+  .q-stats{margin-top:40px}
+}
 </style>
 </head>
 <body class="lock">
@@ -495,30 +543,34 @@ footer .soc svg{width:18px;height:18px}
 </nav>
 
 <main>
-<section id="hero" class="h3">
-  <div class="p-sky" aria-hidden="true"></div>
-  <div class="p-sun" aria-hidden="true"></div>
+<section id="hero" class="h4">
+  <div class="q-bg" aria-hidden="true"></div>
   <div id="ph"></div>
-  <div class="p-stage">
-    <div class="p-portal" aria-hidden="true"><i></i></div>
-    <img class="me2" src="img/me-cut.webp" alt="Yoseph, arms crossed, smiling" fetchpriority="high">
-    <svg class="p-sign" viewBox="0 0 600 200" aria-label="Yoseph signature"><text x="300" y="138" text-anchor="middle">Yoseph</text></svg>
-  </div>
-  <div class="p-copy">
-    <div class="p-kick rv" data-i="kick">Design / AI video / Grow</div>
-    <h1 class="p-title split" data-i="h1" data-html></h1>
-    <p class="p-sub rv" data-i="hsub">Social media design and AI video ads for Ethiopian brands. Simple, bold and made to sell.</p>
-    <div class="p-cta rv">
-      <a class="p-btn" href="#contact"><span data-i="sj">Start your project</span><span aria-hidden="true">→</span></a>
-      <a class="p-play" href="#videos"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><span data-i="b1">Watch my work</span></a>
+  <div class="q-wrap">
+    <div class="q-copy">
+      <div class="q-tag rv"><i></i><span data-i="tag">Available for new projects</span></div>
+      <h1 class="q-title split" data-i="h1" data-html></h1>
+      <p class="q-sub rv" data-i="hsub">Social media design and AI video ads for Ethiopian brands. Simple, bold and made to sell.</p>
+      <div class="q-cta rv">
+        <a class="q-btn" href="#contact"><span data-i="sj">Start your project</span><span aria-hidden="true">→</span></a>
+        <a class="q-link" href="#videos"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><span data-i="b1">Watch my work</span></a>
+      </div>
+      <dl class="q-stats rv">
+        <div><dt>2,000+</dt><dd data-i="s1">Designs delivered</dd></div>
+        <div><dt>50+</dt><dd data-i="s2">AI videos</dd></div>
+        <div><dt>3+</dt><dd data-i="s3">Years of design</dd></div>
+      </dl>
     </div>
-    <div class="p-stats rv">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg><b>2,000+</b><span data-i="s1">Designs delivered</span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><b>50+</b><span data-i="s2">AI videos</span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>3+</b><span data-i="s3">Years of design</span></div>
-    </div>
+    <figure class="q-card">
+      <div class="q-frame">
+        <div class="q-glow" aria-hidden="true"></div>
+        <img class="me2" src="img/me-cut.webp" alt="Yoseph, arms crossed, smiling" fetchpriority="high">
+        <figcaption class="q-cap"><b>Yoseph</b><span data-i="role">Designer &amp; AI video creator · Addis Ababa</span></figcaption>
+      </div>
+      <div class="q-chip rv"><img src="video/04.jpg" alt=""><div><b>Feres Transport</b><span data-i="chip">AI video ads</span></div></div>
+      <svg class="q-sign" viewBox="0 0 600 200" aria-hidden="true"><text x="300" y="140" text-anchor="middle">Yoseph</text></svg>
+    </figure>
   </div>
-  <a class="p-scroll" href="#about" aria-label="Scroll down"><i></i><span data-i="scr">Scroll</span></a>
 </section>
 
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
@@ -662,8 +714,8 @@ const DESIGNS=[
  ['t3','YouTube thumbnail','Thumbnails'],['d14','Feres Transport','Ride-hailing'],['d15','Feres Transport','Ride-hailing']];
 
 const T={
-en:{skip:'Skip intro',n1:'Videos',n2:'Designs',n3:'About',n4:'Contact',tgs:'Telegram',tag:'Available for new projects',role:'Social media designer & AI video creator',fa1:'Based in Addis Ababa',fa2:'Amharic & English',fa3:'Feres Transport · Desk SMS',of:'of',
-h1:'<span class="ln">Designs &amp; AI videos</span><span class="ln gd">that stop the scroll</span>',hsub:'Social media design and AI video ads for Ethiopian brands. Simple, bold and made to sell.',kick:'Design / AI video / Grow',sj:'Start your project',s1:'Designs delivered',s2:'AI videos',s3:'Years of design',pc1:'Social designs',pc2:'designs delivered',sub:'Social media design and AI video ads for Ethiopian brands, in Amharic and English.',
+en:{skip:'Skip intro',n1:'Videos',n2:'Designs',n3:'About',n4:'Contact',tgs:'Telegram',tag:'Available for new projects',role:'Designer & AI video creator · Addis Ababa',fa1:'Based in Addis Ababa',fa2:'Amharic & English',fa3:'Feres Transport · Desk SMS',of:'of',
+h1:'<span class="ln">Designs &amp; AI videos</span><span class="ln gd">that stop the scroll.</span>',hsub:'Social media design and AI video ads for Ethiopian brands. Simple, bold and made to sell.',kick:'Design / AI video / Grow',sj:'Start your project',chip:'AI video ads',s1:'Designs delivered',s2:'AI videos',s3:'Years of design',pc1:'Social designs',pc2:'designs delivered',sub:'Social media design and AI video ads for Ethiopian brands, in Amharic and English.',
 b1:'Watch my work',b2:'Message me on Telegram',bd:'Feres Transport · Desk',scr:'Scroll',k1:'AI video',h2v:'AI video ads',
 pv:'Ads made with AI for Ethiopian brands. Hover to preview, tap to watch with sound.',k2:'Social media design',h2d:'Posts people actually stop for',
 k3:'About',h2a:"Hi, I'm Yoseph.",lead:'I design <b>social media posts</b> and create <b>AI video ads</b> that help Ethiopian brands get noticed, in Amharic and English.',
@@ -676,8 +728,8 @@ steps:[['Brief','You tell me the goal, the audience and the deadline.'],['Create
 soon:'Video coming soon',open:'Tap to watch',vnote:'Real AI ads made for Feres Transport, Addis Ababa.',
 need:'Link not added yet. Use the form below for now.',
 sent:'Message copied. Paste it into Telegram to send.',fill:'Please fill in all three fields.',sending:'Sending…',done:"Sent ✓ Thank you! Yoseph will contact you soon.",fail:'Sorry, it did not send. Please try again, or message @hustlerdesigns on Telegram.'},
-am:{skip:'ዝለል',n1:'ቪዲዮዎች',n2:'ዲዛይኖች',n3:'ስለ እኔ',n4:'ያግኙኝ',tgs:'ቴሌግራም',tag:'ለአዲስ ስራ ዝግጁ ነኝ',role:'የሶሻል ሚዲያ ዲዛይነርና የAI ቪዲዮ ፈጣሪ',fa1:'አዲስ አበባ',fa2:'አማርኛና እንግሊዝኛ',fa3:'ፈረስ ትራንስፖርት · Desk SMS',of:'/',
-h1:'<span class="ln">ስክሮሉን የሚያስቆሙ</span><span class="ln gd">ዲዛይኖችና የAI ቪዲዮዎች</span>',hsub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች። ቀላል፣ ደፋርና የሚሸጡ።',kick:'ዲዛይን / AI ቪዲዮ / እድገት',sj:'ፕሮጀክትዎን ይጀምሩ',s1:'የተሰሩ ዲዛይኖች',s2:'የAI ቪዲዮዎች',s3:'ዓመት በዲዛይን',pc1:'የሶሻል ዲዛይኖች',pc2:'የተሰሩ ዲዛይኖች',sub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች፣ በአማርኛና በእንግሊዝኛ።',
+am:{skip:'ዝለል',n1:'ቪዲዮዎች',n2:'ዲዛይኖች',n3:'ስለ እኔ',n4:'ያግኙኝ',tgs:'ቴሌግራም',tag:'ለአዲስ ስራ ዝግጁ ነኝ',role:'ዲዛይነርና የAI ቪዲዮ ፈጣሪ · አዲስ አበባ',fa1:'አዲስ አበባ',fa2:'አማርኛና እንግሊዝኛ',fa3:'ፈረስ ትራንስፖርት · Desk SMS',of:'/',
+h1:'<span class="ln">ስክሮሉን የሚያስቆሙ</span><span class="ln gd">ዲዛይኖችና የAI ቪዲዮዎች።</span>',hsub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች። ቀላል፣ ደፋርና የሚሸጡ።',kick:'ዲዛይን / AI ቪዲዮ / እድገት',sj:'ፕሮጀክትዎን ይጀምሩ',chip:'የAI ቪዲዮ ማስታወቂያዎች',s1:'የተሰሩ ዲዛይኖች',s2:'የAI ቪዲዮዎች',s3:'ዓመት በዲዛይን',pc1:'የሶሻል ዲዛይኖች',pc2:'የተሰሩ ዲዛይኖች',sub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች፣ በአማርኛና በእንግሊዝኛ።',
 b1:'ስራዎቼን ይመልከቱ',b2:'በቴሌግራም ያግኙኝ',bd:'ፈረስ ትራንስፖርት · Desk',scr:'ወደ ታች',k1:'AI ቪዲዮ',h2v:'የAI ቪዲዮ ማስታወቂያዎች',
 pv:'ለኢትዮጵያ ብራንዶች በAI የተሰሩ ማስታወቂያዎች። ለማየት ይንኩ።',k2:'የሶሻል ሚዲያ ዲዛይን',h2d:'ሰው ቆም ብሎ የሚያያቸው ዲዛይኖች',
 k3:'ስለ እኔ',h2a:'ሰላም፣ ዮሴፍ እባላለሁ።',lead:'የኢትዮጵያ ብራንዶች እንዲታዩ የሚያግዙ <b>የሶሻል ሚዲያ ዲዛይኖችንና</b> <b>የAI ቪዲዮ ማስታወቂያዎችን</b> በአማርኛና በእንግሊዝኛ እሰራለሁ።',
