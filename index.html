@@ -506,6 +506,57 @@ footer .soc svg{width:18px;height:18px}
   .q-title{font-size:clamp(34px,9.6vw,52px)!important}
   .q-stats{margin-top:40px}
 }
+
+/* ---------- HERO v6 (work slider, word behind subject) ---------- */
+#hero.h5{position:relative;height:100svh;min-height:640px;padding:84px clamp(10px,2vw,28px) clamp(10px,2vw,24px);overflow:hidden;background:#0a0806!important}
+.z-blur{position:absolute;inset:-40px;filter:blur(40px) brightness(.45) saturate(1.1);transform:scale(1.1)}
+.z-bgs{position:absolute;inset:0}
+.z-bgs>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 7s ease}
+.z-bgs>.on{opacity:1}
+.z-sharp{filter:blur(6px) brightness(.6) saturate(.9);transform:scale(1.04)}
+.z-sharp>*{transform:scale(1.08)}.z-sharp>.on{transform:scale(1)}
+.z-panel{position:relative;height:100%;border-radius:clamp(18px,2.4vw,34px);overflow:hidden;border:1px solid #f5efe31f;box-shadow:0 40px 90px -30px #000;background:#120d07}
+.z-shade{position:absolute;inset:0;background:linear-gradient(90deg,#0a0806e6 0%,#0a0806a6 34%,#0a080640 60%,#0a0806b3 100%),linear-gradient(180deg,#0a080680,transparent 30%,transparent 70%,#0a0806cc)}
+.z-rings{position:absolute;right:-6%;top:50%;width:min(56vw,720px);transform:translateY(-50%);fill:none;stroke:#f1d28a40;stroke-width:.8;pointer-events:none}
+.z-rings circle:nth-child(2){stroke-dasharray:2 6}
+.z-head{position:absolute;left:clamp(20px,4vw,64px);top:clamp(18px,5vh,56px);z-index:1;pointer-events:none}
+.z-kick{display:block;font:600 clamp(14px,1.3vw,19px) var(--body);letter-spacing:.32em;text-transform:uppercase;color:#f1d28a;margin-bottom:-.2em;padding-left:.3em}
+.z-word{font:900 clamp(70px,15vw,250px)/.92 var(--disp);font-stretch:125%;letter-spacing:-.02em;white-space:nowrap;color:#fffaf0}
+.z-word span{display:inline-block;background:linear-gradient(180deg,#fffaf0 35%,#f5efe38c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(40%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:calc(var(--i)*45ms)}
+.z-word.in span{transform:none;opacity:1}
+#hero.h5 .me2{position:absolute;left:47%;bottom:0;top:auto;height:95%;width:auto;max-width:none;transform:translateX(-50%);z-index:2;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent);filter:drop-shadow(0 30px 50px #000d);opacity:0;translate:0 30px;transition:opacity 1s .2s,translate 1.2s .2s cubic-bezier(.2,.8,.2,1)}
+#hero.h5.live .me2{opacity:1;translate:0 0}
+.z-count{position:absolute;left:clamp(20px,4vw,64px);top:52%;z-index:3;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.z-count button{background:none;border:0;padding:4px 0;cursor:pointer;font:300 26px var(--disp);color:#f5efe366;transition:color .3s,font-size .3s;min-height:40px;text-align:left}
+.z-count button[aria-current=true]{color:var(--ink);font-size:52px;font-weight:400}
+.z-cap{position:absolute;left:62%;top:54%;z-index:3;max-width:300px;padding-left:20px;border-left:2px solid #f1d28a}
+.z-title{margin:0;font:600 clamp(22px,2vw,30px)/1.15 var(--disp)!important;font-stretch:105%!important;color:var(--ink)}
+.z-cap p{margin-top:10px;font-size:14px;line-height:1.6;color:#d9cfbd}
+.z-go{display:inline-block;margin-top:16px;color:#f1d28a;font:600 14px var(--body);text-decoration:none;border-bottom:1px solid #f1d28a66;padding-bottom:3px}
+.z-cap.sw{animation:capin .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes capin{from{opacity:0;transform:translateY(14px)}}
+.z-thumbs{position:absolute;right:clamp(20px,3.4vw,54px);top:50%;transform:translateY(-50%);z-index:3;display:grid;gap:18px;justify-items:center}
+.z-thumbs button{position:relative;width:56px;height:56px;border-radius:50%;padding:0;border:2px solid #f5efe3cc;background:center/cover;cursor:pointer;transition:width .5s,height .5s,border-color .3s;box-shadow:0 10px 24px -8px #000}
+.z-thumbs button[aria-selected=true]{width:118px;height:118px;border-width:4px;border-color:#fffaf0}
+.z-thumbs button[aria-selected=true]::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid #f1d28a99}
+.z-thumbs button[aria-selected=true]::after{content:"";position:absolute;right:calc(100% + 16px);top:50%;width:min(8vw,110px);height:2px;background:#fffaf0}
+.z-thumbs button:focus-visible{outline:2px solid #f1d28a;outline-offset:4px}
+.z-soc{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;display:flex;gap:26px}
+.z-soc a{color:#f5efe3cc;display:grid;place-items:center;width:40px;height:40px}.z-soc a:hover{color:#f1d28a}.z-soc svg{width:18px;height:18px}
+.z-prog{position:absolute;inset:-6px;border-radius:50%;pointer-events:none}
+@media(max-width:900px){
+  #hero.h5{padding:78px 10px 10px}
+  .z-word{font-size:16.5vw}.z-kick{font-size:12px}
+  #hero.h5 .me2{left:50%;height:64%;bottom:96px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+  .z-count{display:none}.z-rings{right:-40%;width:130vw;top:58%}
+  .z-cap{left:18px;right:18px;top:auto;bottom:96px;max-width:none;background:#0a0806b3;backdrop-filter:blur(10px);padding:14px 16px;border-radius:0 14px 14px 0}
+  .z-cap p{display:none}
+  .z-thumbs{right:auto;left:50%;top:auto;bottom:26px;transform:translateX(-50%);display:flex;gap:12px;align-items:center}
+  .z-thumbs button{width:44px;height:44px}.z-thumbs button[aria-selected=true]{width:62px;height:62px;border-width:3px}
+  .z-thumbs button[aria-selected=true]::before{inset:-8px}.z-thumbs button[aria-selected=true]::after{display:none}
+  .z-soc{display:none}
+}
+@media (prefers-reduced-motion:reduce){.z-word span{transform:none;opacity:1}}
 </style>
 </head>
 <body class="lock">
@@ -543,37 +594,22 @@ footer .soc svg{width:18px;height:18px}
 </nav>
 
 <main>
-<section id="hero" class="h4">
-  <div class="q-bg" aria-hidden="true"></div>
+<section id="hero" class="h5">
+  <div class="z-blur" aria-hidden="true"><div class="z-bgs"></div></div>
   <div id="ph"></div>
-  <div class="q-wrap">
-    <div class="q-copy">
-      <div class="q-tag rv"><i></i><span data-i="tag">Available for new projects</span></div>
-      <h1 class="q-title split" data-i="h1" data-html></h1>
-      <p class="q-sub rv" data-i="hsub">Social media design and AI video ads for Ethiopian brands. Simple, bold and made to sell.</p>
-      <div class="q-cta rv">
-        <a class="q-btn" href="#contact"><span data-i="sj">Start your project</span><span aria-hidden="true">→</span></a>
-        <a class="q-link" href="#videos"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><span data-i="b1">Watch my work</span></a>
-      </div>
-      <dl class="q-stats rv">
-        <div><dt>2,000+</dt><dd data-i="s1">Designs delivered</dd></div>
-        <div><dt>50+</dt><dd data-i="s2">AI videos</dd></div>
-        <div><dt>3+</dt><dd data-i="s3">Years of design</dd></div>
-      </dl>
-    </div>
-    <figure class="q-card">
-      <div class="q-frame">
-        <div class="q-glow" aria-hidden="true"></div>
-        <img class="me2" src="img/me-cut.webp" alt="Yoseph, arms crossed, smiling" fetchpriority="high">
-        <figcaption class="q-cap"><b>Yoseph</b><span data-i="role">Designer &amp; AI video creator · Addis Ababa</span></figcaption>
-      </div>
-      <div class="q-chip rv"><img src="video/04.jpg" alt=""><div><b>Feres Transport</b><span data-i="chip">AI video ads</span></div></div>
-      <svg class="q-sign" viewBox="0 0 600 200" aria-hidden="true"><text x="300" y="140" text-anchor="middle">Yoseph</text></svg>
-    </figure>
+  <div class="z-panel">
+    <div class="z-bgs z-sharp" aria-hidden="true"></div>
+    <div class="z-shade" aria-hidden="true"></div>
+    <svg class="z-rings" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="198"/></svg>
+    <div class="z-head"><span class="z-kick" id="zk"></span><div class="z-word" id="zw" aria-hidden="true"></div></div>
+    <img class="me2" src="img/me-cut.webp" alt="Yoseph, arms crossed, smiling" fetchpriority="high">
+    <ol class="z-count" id="zc" aria-label="Slides"></ol>
+    <div class="z-cap" id="zcap" aria-live="polite"><h1 class="z-title" id="zt"></h1><p id="zp"></p><a class="z-go" href="#contact"><span data-i="sj">Start your project</span> →</a></div>
+    <div class="z-thumbs" id="zth" role="tablist" aria-label="Choose a slide"></div>
+    <div class="z-soc"><a class="tg" href="#contact" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.8 13l-4.6-1.4c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a><a class="ig" href="#contact" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="wa" href="#contact" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a></div>
   </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <section id="about">
   <div class="wrap ab">
@@ -715,7 +751,7 @@ const DESIGNS=[
 
 const T={
 en:{skip:'Skip intro',n1:'Videos',n2:'Designs',n3:'About',n4:'Contact',tgs:'Telegram',tag:'Available for new projects',role:'Designer & AI video creator · Addis Ababa',fa1:'Based in Addis Ababa',fa2:'Amharic & English',fa3:'Feres Transport · Desk SMS',of:'of',
-h1:'<span class="ln">Designs &amp; AI videos</span><span class="ln gd">that stop the scroll.</span>',hsub:'Social media design and AI video ads for Ethiopian brands. Simple, bold and made to sell.',kick:'Design / AI video / Grow',sj:'Start your project',chip:'AI video ads',s1:'Designs delivered',s2:'AI videos',s3:'Years of design',pc1:'Social designs',pc2:'designs delivered',sub:'Social media design and AI video ads for Ethiopian brands, in Amharic and English.',
+h1:'<span class="ln">Designs &amp; AI videos</span><span class="ln gd">that stop the scroll.</span>',hsub:'Social media design and AI video ads for Ethiopian brands. Simple, bold and made to sell.',kick:'Design / AI video / Grow',sj:'Start your project',chip:'AI video ads',slides:[{k:'Addis Ababa',w:'YOSEPH',t:'Designer & AI video creator',p:'2,000+ social media designs and 50+ AI videos for Ethiopian brands.'},{k:'Feres Transport',w:'AI VIDEO',t:'AI video ads that sell',p:'Cinematic ads made with AI and edited to stop the scroll.'},{k:'Social media',w:'DESIGN',t:'Posts people stop for',p:'Bold, clean designs in Amharic and English, ready to post.'}],s1:'Designs delivered',s2:'AI videos',s3:'Years of design',pc1:'Social designs',pc2:'designs delivered',sub:'Social media design and AI video ads for Ethiopian brands, in Amharic and English.',
 b1:'Watch my work',b2:'Message me on Telegram',bd:'Feres Transport · Desk',scr:'Scroll',k1:'AI video',h2v:'AI video ads',
 pv:'Ads made with AI for Ethiopian brands. Hover to preview, tap to watch with sound.',k2:'Social media design',h2d:'Posts people actually stop for',
 k3:'About',h2a:"Hi, I'm Yoseph.",lead:'I design <b>social media posts</b> and create <b>AI video ads</b> that help Ethiopian brands get noticed, in Amharic and English.',
@@ -729,7 +765,7 @@ soon:'Video coming soon',open:'Tap to watch',vnote:'Real AI ads made for Feres T
 need:'Link not added yet. Use the form below for now.',
 sent:'Message copied. Paste it into Telegram to send.',fill:'Please fill in all three fields.',sending:'Sending…',done:"Sent ✓ Thank you! Yoseph will contact you soon.",fail:'Sorry, it did not send. Please try again, or message @hustlerdesigns on Telegram.'},
 am:{skip:'ዝለል',n1:'ቪዲዮዎች',n2:'ዲዛይኖች',n3:'ስለ እኔ',n4:'ያግኙኝ',tgs:'ቴሌግራም',tag:'ለአዲስ ስራ ዝግጁ ነኝ',role:'ዲዛይነርና የAI ቪዲዮ ፈጣሪ · አዲስ አበባ',fa1:'አዲስ አበባ',fa2:'አማርኛና እንግሊዝኛ',fa3:'ፈረስ ትራንስፖርት · Desk SMS',of:'/',
-h1:'<span class="ln">ስክሮሉን የሚያስቆሙ</span><span class="ln gd">ዲዛይኖችና የAI ቪዲዮዎች።</span>',hsub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች። ቀላል፣ ደፋርና የሚሸጡ።',kick:'ዲዛይን / AI ቪዲዮ / እድገት',sj:'ፕሮጀክትዎን ይጀምሩ',chip:'የAI ቪዲዮ ማስታወቂያዎች',s1:'የተሰሩ ዲዛይኖች',s2:'የAI ቪዲዮዎች',s3:'ዓመት በዲዛይን',pc1:'የሶሻል ዲዛይኖች',pc2:'የተሰሩ ዲዛይኖች',sub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች፣ በአማርኛና በእንግሊዝኛ።',
+h1:'<span class="ln">ስክሮሉን የሚያስቆሙ</span><span class="ln gd">ዲዛይኖችና የAI ቪዲዮዎች።</span>',hsub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች። ቀላል፣ ደፋርና የሚሸጡ።',kick:'ዲዛይን / AI ቪዲዮ / እድገት',sj:'ፕሮጀክትዎን ይጀምሩ',chip:'የAI ቪዲዮ ማስታወቂያዎች',slides:[{k:'አዲስ አበባ',w:'YOSEPH',t:'ዲዛይነርና የAI ቪዲዮ ፈጣሪ',p:'ለኢትዮጵያ ብራንዶች 2,000+ የሶሻል ሚዲያ ዲዛይኖችና 50+ የAI ቪዲዮዎች።'},{k:'ፈረስ ትራንስፖርት',w:'AI VIDEO',t:'የሚሸጡ የAI ቪዲዮ ማስታወቂያዎች',p:'በAI የተሰሩ፣ ስክሮሉን እንዲያስቆሙ የተቀናበሩ ማስታወቂያዎች።'},{k:'ሶሻል ሚዲያ',w:'DESIGN',t:'ሰው ቆም ብሎ የሚያያቸው ፖስቶች',p:'በአማርኛና በእንግሊዝኛ፣ ለመለጠፍ ዝግጁ የሆኑ ደፋር ዲዛይኖች።'}],s1:'የተሰሩ ዲዛይኖች',s2:'የAI ቪዲዮዎች',s3:'ዓመት በዲዛይን',pc1:'የሶሻል ዲዛይኖች',pc2:'የተሰሩ ዲዛይኖች',sub:'ለኢትዮጵያ ብራንዶች የሶሻል ሚዲያ ዲዛይንና የAI ቪዲዮ ማስታወቂያዎች፣ በአማርኛና በእንግሊዝኛ።',
 b1:'ስራዎቼን ይመልከቱ',b2:'በቴሌግራም ያግኙኝ',bd:'ፈረስ ትራንስፖርት · Desk',scr:'ወደ ታች',k1:'AI ቪዲዮ',h2v:'የAI ቪዲዮ ማስታወቂያዎች',
 pv:'ለኢትዮጵያ ብራንዶች በAI የተሰሩ ማስታወቂያዎች። ለማየት ይንኩ።',k2:'የሶሻል ሚዲያ ዲዛይን',h2d:'ሰው ቆም ብሎ የሚያያቸው ዲዛይኖች',
 k3:'ስለ እኔ',h2a:'ሰላም፣ ዮሴፍ እባላለሁ።',lead:'የኢትዮጵያ ብራንዶች እንዲታዩ የሚያግዙ <b>የሶሻል ሚዲያ ዲዛይኖችንና</b> <b>የAI ቪዲዮ ማስታወቂያዎችን</b> በአማርኛና በእንግሊዝኛ እሰራለሁ።',
@@ -768,7 +804,7 @@ function render(){
   document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(v==null)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
   document.querySelectorAll('.split').forEach(e=>{const was=e.classList.contains('in');split(e);if(was)requestAnimationFrame(()=>e.classList.add('in'))});
   $('len').setAttribute('aria-pressed',L==='en');$('lam').setAttribute('aria-pressed',L==='am');
-  const m=t.mq.map(s=>`<span>${esc(s)}</span>`).join('');$('mq').innerHTML=m+m;
+  
   $('stats').innerHTML=t.stats.map(x=>`<div class="stat"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
   $('tools').innerHTML=TOOLS.map((g,i)=>`<div class="tg2"><h4>${esc(t.tgroups[i])}</h4><div>${g.map(n=>`<span class="tool"><i>${esc(n.replace(/[^A-Za-z0-9]/g,'').slice(0,2))}</i>${esc(n)}</span>`).join('')}</div></div>`).join('');
   $('steps').innerHTML=t.steps.map((s,i)=>`<div class="step rv in"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICONS[i]}</svg></div><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div></div>`).join('');
@@ -783,7 +819,7 @@ function render(){
   const vis=DESIGNS.map((d,i)=>[d,i]).filter(([d])=>cat==='all'||d[2]===cat),lim=shown?vis.length:12;
   $('gall').innerHTML=vis.slice(0,lim).map(([d,i],k)=>`<figure class="di${d[0][0]==='t'?' wide':''}" style="--k:${k%12}" data-d="${i}" tabindex="0"><img loading="lazy" src="img/${d[0]}.webp" alt="${esc(d[1])} design"><figcaption>${esc(d[1])}</figcaption></figure>`).join('');
   $('va').textContent=gridOn?t.vc:t.va;$('more').textContent=shown?t.less:t.more;$('more').hidden=vis.length<=12;$('designs').classList.toggle('grid',gridOn);
-  links();observe();if(typeof cf==='function')requestAnimationFrame(cf);
+  if(typeof zShow==='function')zShow(zi);links();observe();if(typeof cf==='function')requestAnimationFrame(cf);
 }
 
 /* ---- links ---- */
@@ -937,6 +973,20 @@ document.querySelector('.orbv').onclick=()=>{if(!busy&&SR){live=true;muted=false
 $('v-mute').onclick=e=>{muted=!muted;e.currentTarget.setAttribute('aria-pressed',muted);if(muted){try{rec&&rec.abort()}catch(x){}st('idle',VT[VL].muted)}else listen()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ai.classList.contains('on'))stop()});
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+
+/* ===== Hero slider: big word behind Yoseph, numbers left, circles right ===== */
+const ZS=[{bg:'video/01.jpg',vid:'video/01.mp4',th:'video/01.jpg'},{bg:'video/04.jpg',vid:'video/04.mp4',th:'video/04.jpg'},{bg:'img/d09.webp',th:'img/d09.webp'}];
+let zi=0,zt=null;
+function zBuild(){['.z-blur .z-bgs','.z-sharp'].forEach((sel,k)=>{const w=document.querySelector(sel);w.innerHTML=ZS.map((z,i)=>k===1&&z.vid?`<video muted loop playsinline preload="none" poster="${z.bg}" data-src="${z.vid}"></video>`:`<img src="${z.bg}" alt="">`).join('')})}
+function zShow(i,user){zi=(i+ZS.length)%ZS.length;const sl=T[L].slides[zi];
+  document.querySelectorAll('.z-bgs').forEach(w=>[...w.children].forEach((c,j)=>{c.classList.toggle('on',j===zi);if(c.tagName==='VIDEO'){if(j===zi&&!RM){if(!c.src)c.src=c.dataset.src;c.play().catch(()=>{})}else c.pause()}}));
+  $('zk').textContent=sl.k;const w=$('zw');w.classList.remove('in');w.innerHTML=[...sl.w].map((c,j)=>`<span style="--i:${j}">${c===' '?'&nbsp;':esc(c)}</span>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('in')));
+  $('zt').textContent=sl.t;$('zp').textContent=sl.p;const cap=$('zcap');cap.classList.remove('sw');void cap.offsetWidth;cap.classList.add('sw');
+  $('zc').innerHTML=ZS.map((_,j)=>`<li><button aria-current="${j===zi}" data-z="${j}">${String(j+1).padStart(2,'0')}</button></li>`).join('');
+  $('zth').innerHTML=ZS.map((z,j)=>`<button role="tab" aria-selected="${j===zi}" aria-label="Slide ${j+1}" data-z="${j}" style="background-image:url(${z.th})"></button>`).join('');
+  clearTimeout(zt);if(!RM)zt=setTimeout(()=>zShow(zi+1),user?14000:(document.getElementById('intro')?.classList.contains('done')?8000:12000))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)zShow(+b.dataset.z,true)});
+zBuild();
 render();cf();
 /* name letters: continuous design strip across all letters */
 const hn=$('hn');const off=()=>hn&&hn.querySelectorAll('span').forEach(x=>x.style.setProperty('--o',x.offsetLeft+'px'));off();addEventListener('resize',off);document.fonts?.ready.then(off);
