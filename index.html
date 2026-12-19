@@ -557,6 +557,26 @@ footer .soc svg{width:18px;height:18px}
   .z-soc{display:none}
 }
 @media (prefers-reduced-motion:reduce){.z-word span{transform:none;opacity:1}}
+
+/* hero v6: bigger portrait + gold shapes */
+#hero.h5 .me2{height:100%!important;bottom:-6%!important;left:47%!important;-webkit-mask-image:linear-gradient(#000 88%,transparent)!important;mask-image:linear-gradient(#000 88%,transparent)!important}
+.y-arch,.y-arch2{position:absolute;left:47%;bottom:0;width:min(30vw,420px);height:68%;border-radius:999px 999px 0 0;transform:translateX(-50%) scaleY(0);transform-origin:bottom;transition:transform 1.3s cubic-bezier(.2,.8,.2,1);z-index:0}
+.y-arch{background:linear-gradient(180deg,#f6dc98 0%,#d4a64a 42%,#7a4d14 100%);box-shadow:0 0 140px -10px #d4a64a99,inset 0 2px 0 #fff6dc}
+.y-arch::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 24px,#0000000f 24px 25px)}
+.y-arch2{border:1.5px solid #f1d28a99;margin-left:34px;bottom:34px;transition-delay:.15s}
+#hero.live .y-arch,#hero.live .y-arch2{transform:translateX(-50%) scaleY(1)}
+.y-star{position:absolute;z-index:3;color:#f6dc98;filter:drop-shadow(0 0 16px #f1d28acc);animation:tw 4s ease-in-out infinite;pointer-events:none}
+.y-s1{width:clamp(30px,3.2vw,52px);left:calc(47% + min(15vw,210px) - 14px);top:calc(32% - 26px)}
+.y-s2{width:clamp(16px,1.6vw,24px);left:calc(47% - min(15vw,210px) - 40px);top:48%;animation-delay:-2s}
+.y-ring{position:absolute;z-index:3;left:calc(47% - min(15vw,210px) - 120px);top:64%;width:clamp(74px,7.4vw,112px);aspect-ratio:1;border-radius:50%;background:url(img/d01.webp) center/cover;border:3px solid #0a0806;box-shadow:0 0 0 1.5px #f1d28a,0 18px 30px -10px #000}
+.y-ring::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px dashed #f1d28a99;animation:spin 18s linear infinite}
+.y-dots{position:absolute;z-index:0;left:calc(47% + min(15vw,210px) + 10px);top:34%;width:96px;height:84px;background:radial-gradient(#f1d28a 1.5px,transparent 1.8px) 0 0/12px 12px;opacity:.75}
+.z-head{z-index:1}
+@media(max-width:900px){
+  #hero.h5 .me2{height:76%!important;bottom:70px!important;left:50%!important}
+  .y-arch,.y-arch2{left:50%;width:60vw;height:50%;bottom:96px}.y-arch2{margin-left:16px;bottom:112px}
+  .y-s1{left:auto;right:12vw;top:30%}.y-s2,.y-ring,.y-dots{display:none}
+}
 </style>
 </head>
 <body class="lock">
@@ -602,6 +622,10 @@ footer .soc svg{width:18px;height:18px}
     <div class="z-shade" aria-hidden="true"></div>
     <svg class="z-rings" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="198"/></svg>
     <div class="z-head"><span class="z-kick" id="zk"></span><div class="z-word" id="zw" aria-hidden="true"></div></div>
+    <div class="y-arch2" aria-hidden="true"></div><div class="y-arch" aria-hidden="true"></div>
+    <div class="y-ring" aria-hidden="true"></div><div class="y-dots" aria-hidden="true"></div>
+    <svg class="y-star y-s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12C11.4 17.8 6.2 12.6 0 12 6.2 11.4 11.4 6.2 12 0Z"/></svg>
+    <svg class="y-star y-s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12C11.4 17.8 6.2 12.6 0 12 6.2 11.4 11.4 6.2 12 0Z"/></svg>
     <img class="me2" src="img/me-cut.webp" alt="Yoseph, arms crossed, smiling" fetchpriority="high">
     <ol class="z-count" id="zc" aria-label="Slides"></ol>
     <div class="z-cap" id="zcap" aria-live="polite"><h1 class="z-title" id="zt"></h1><p id="zp"></p><a class="z-go" href="#contact"><span data-i="sj">Start your project</span> →</a></div>
