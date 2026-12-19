@@ -577,6 +577,20 @@ footer .soc svg{width:18px;height:18px}
   .y-arch,.y-arch2{left:50%;width:60vw;height:50%;bottom:96px}.y-arch2{margin-left:16px;bottom:112px}
   .y-s1{left:auto;right:12vw;top:30%}.y-s2,.y-ring,.y-dots{display:none}
 }
+
+/* tools: clean ruled cards */
+.tools{align-items:start}
+.tcard{border:1px solid #f5efe31f;border-radius:20px;background:linear-gradient(180deg,#ffffff08,#ffffff02);padding:6px 22px 10px}
+.tcard header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 14px;border-bottom:1px solid #f1d28a55}
+.tcard h4{margin:0;font:700 15px var(--disp);font-stretch:110%;color:var(--ink)}
+.tcard header span{font:600 12px var(--body);color:#f1d28a;letter-spacing:.08em}
+.tcard ul{list-style:none;margin:0;padding:0}
+.tcard li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f5efe314}
+.tcard li:last-child{border-bottom:0}
+.tcard b{font:500 15px var(--body);color:#eee6d6}
+.tcard em{font-style:normal;font-size:12px;color:var(--dim);letter-spacing:.02em}
+.tcard li:hover b{color:#f1d28a}
+@media(min-width:861px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tcard:first-child{grid-column:1/-1}.tcard:first-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}.tcard:first-child li:nth-last-child(2){border-bottom:0}}
 </style>
 </head>
 <body class="lock">
@@ -764,7 +778,7 @@ const VIDEOS=[
  {n:'07',src:'video/07.mp4',poster:'video/07.jpg',t:'Feres · Coffee with a driver'},
  {n:'08',src:'video/08.mp4',poster:'video/08.jpg',t:'Feres · Join as a driver'}];
 
-const TOOLS=[['Kling','Seedance','Veo 3','Google Flow','Nano Banana','Higgsfield','Freepik','Magnific'],['CapCut','After Effects','Premiere Pro'],['Photoshop','Illustrator','InDesign']];
+const TOOLS=[[['Kling','video'],['Seedance','video'],['Veo 3','video'],['Google Flow','video'],['Higgsfield','video'],['Nano Banana','image'],['Freepik','image'],['Magnific','upscale']],[['Premiere Pro','edit'],['After Effects','motion'],['CapCut','edit']],[['Photoshop','design'],['Illustrator','vector'],['InDesign','layout']]];
 const DESIGNS=[
  ['d09','Desk Digital Marketing','Concept'],['d01','Feres Transport','Ride-hailing'],['d04','Feres Transport','Ride-hailing'],
  ['d10','Desk Digital Marketing','Concept'],['d08','Desk SMS','Tech'],['d11','Feres Transport','Ride-hailing'],
@@ -783,7 +797,7 @@ k4:'Contact',h2c:"Got a brand to grow? Let's talk.",pc:"Telegram is fastest. Or 
 c1:'Message on Telegram',ph:'Telegram',ph2:'Phone / WhatsApp',c2:'WhatsApp',f1:'Your name',f2:'Phone or Telegram',f3:'What do you need?',f4:'Send message',
 ft:'Social media design & AI video, Addis Ababa',aif:'Talk to my AI assistant',bub:'Need help? Click me',ain:"Yoseph's assistant",ais:'Live voice · English & Amharic',aiq:'Type or tap the mic…',aihi:"Hi! I'm Yoseph's assistant. Ask me about his services, how he works, or how to start a project.",aich:['What do you offer?','How long does a project take?','How do I start?'],aioff:"I'm not connected yet. I go live once this site is hosted. For now, message Yoseph on Telegram: @hustlerdesigns",aierr:'Something went wrong. Please message Yoseph on Telegram: @hustlerdesigns',ainomic:'Voice input is not supported in this browser. Please type your question.',all:'All',va:'View all designs',vc:'Back to carousel',more:'See more',less:'Show less',
 mq:['Social media design','AI video ads','Feres Transport','Desk SMS','YouTube thumbnails','Amharic & English','Desk Digital Marketing'],
-stats:[['2,000+','Social media designs'],['50+','AI videos'],['3+ yrs','Social media design'],['1+ yr','AI video creation']],tgroups:['AI video & image','Video editing','Design'],skills:['Social media posts','AI video ads','YouTube thumbnails','Campaign series','Amharic typography','Nano Banana','Google Flow'],
+stats:[['2,000+','Social media designs'],['50+','AI videos'],['3+ yrs','Social media design'],['1+ yr','AI video creation']],tgroups:['AI video & image','Video editing','Design'],troles:{video:'Video',image:'Image',upscale:'Upscale',edit:'Editing',motion:'Motion',design:'Design',vector:'Vector',layout:'Layout'},skills:['Social media posts','AI video ads','YouTube thumbnails','Campaign series','Amharic typography','Nano Banana','Google Flow'],
 steps:[['Brief','You tell me the goal, the audience and the deadline.'],['Create','I design and generate, and show you drafts early.'],['Deliver','You get final files sized and ready to post.']],
 soon:'Video coming soon',open:'Tap to watch',vnote:'Real AI ads made for Feres Transport, Addis Ababa.',
 need:'Link not added yet. Use the form below for now.',
@@ -797,7 +811,7 @@ k4:'ያግኙኝ',h2c:'የሚያሳድጉት ብራንድ አለዎት? እና�
 c1:'በቴሌግራም ይጻፉልኝ',ph:'ቴሌግራም',ph2:'ስልክ / ዋትስአፕ',c2:'ዋትስአፕ',f1:'ስምዎ',f2:'ስልክ ወይም ቴሌግራም',f3:'ምን ይፈልጋሉ?',f4:'መልዕክት ላክ',
 ft:'የሶሻል ሚዲያ ዲዛይንና AI ቪዲዮ፣ አዲስ አበባ',aif:'ከAI ረዳቴ ጋር ያውሩ',bub:'እርዳታ ይፈልጋሉ? ይንኩኝ',ain:'የዮሴፍ ረዳት',ais:'በድምፅ · አማርኛና እንግሊዝኛ',aiq:'ይጻፉ ወይም ማይኩን ይንኩ…',aihi:'ሰላም! የዮሴፍ ረዳት ነኝ። ስለ አገልግሎቶቹ፣ እንዴት እንደሚሰራ ወይም ስራ እንዴት እንደሚጀመር ይጠይቁኝ።',aich:['ምን አገልግሎት ትሰጣለህ?','ስራ ስንት ጊዜ ይወስዳል?','እንዴት ልጀምር?'],aioff:'ገና አልተገናኘሁም። ድረ-ገጹ ኦንላይን ሲወጣ እሰራለሁ። ለጊዜው ዮሴፍን በቴሌግራም ያግኙ፦ @hustlerdesigns',aierr:'ችግር ተፈጥሯል። እባክዎ ዮሴፍን በቴሌግራም ያግኙ፦ @hustlerdesigns',ainomic:'ይህ ብሮውዘር የድምፅ ግብዓት አይደግፍም። እባክዎ ይጻፉ።',all:'ሁሉም',va:'ሁሉንም ዲዛይኖች ይዩ',vc:'ወደ ካሩሰል ተመለስ',more:'ተጨማሪ ይዩ',less:'ያንሱ',
 mq:['የሶሻል ሚዲያ ዲዛይን','የAI ቪዲዮ ማስታወቂያ','ፈረስ ትራንስፖርት','Desk SMS','የYouTube ታምኔሎች','አማርኛና እንግሊዝኛ','Desk Digital Marketing'],
-stats:[['2,000+','የሶሻል ሚዲያ ዲዛይኖች'],['50+','የAI ቪዲዮዎች'],['3+ ዓመት','የሶሻል ሚዲያ ዲዛይን'],['1+ ዓመት','የAI ቪዲዮ ስራ']],tgroups:['AI ቪዲዮና ምስል','ቪዲዮ ኤዲቲንግ','ዲዛይን'],skills:['የሶሻል ሚዲያ ፖስቶች','የAI ቪዲዮ ማስታወቂያ','የYouTube ታምኔሎች','የካምፔን ተከታታይ','የአማርኛ ፊደል ዲዛይን','Nano Banana','Google Flow'],
+stats:[['2,000+','የሶሻል ሚዲያ ዲዛይኖች'],['50+','የAI ቪዲዮዎች'],['3+ ዓመት','የሶሻል ሚዲያ ዲዛይን'],['1+ ዓመት','የAI ቪዲዮ ስራ']],tgroups:['AI ቪዲዮና ምስል','ቪዲዮ ኤዲቲንግ','ዲዛይን'],troles:{video:'ቪዲዮ',image:'ምስል',upscale:'ጥራት ማሳደግ',edit:'ኤዲቲንግ',motion:'እንቅስቃሴ',design:'ዲዛይን',vector:'ቬክተር',layout:'ገጽ ቅንብር'},skills:['የሶሻል ሚዲያ ፖስቶች','የAI ቪዲዮ ማስታወቂያ','የYouTube ታምኔሎች','የካምፔን ተከታታይ','የአማርኛ ፊደል ዲዛይን','Nano Banana','Google Flow'],
 steps:[['ሀሳብ','ግቡን፣ ተመልካቹንና የጊዜ ገደቡን ይነግሩኛል።'],['መስራት','ዲዛይን አደርጋለሁ፣ ረቂቁንም ቀድሜ አሳይዎታለሁ።'],['ማድረስ','ለመለጠፍ ዝግጁ የሆኑ ፋይሎችን ይረከባሉ።']],
 soon:'ቪዲዮው በቅርቡ ይገባል',open:'ለማየት ይንኩ',vnote:'ለፈረስ ትራንስፖርት የተሰሩ እውነተኛ የAI ማስታወቂያዎች።',
 need:'ሊንኩ ገና አልገባም። ለጊዜው ከታች ያለውን ፎርም ይጠቀሙ።',
@@ -830,7 +844,7 @@ function render(){
   $('len').setAttribute('aria-pressed',L==='en');$('lam').setAttribute('aria-pressed',L==='am');
   
   $('stats').innerHTML=t.stats.map(x=>`<div class="stat"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
-  $('tools').innerHTML=TOOLS.map((g,i)=>`<div class="tg2"><h4>${esc(t.tgroups[i])}</h4><div>${g.map(n=>`<span class="tool"><i>${esc(n.replace(/[^A-Za-z0-9]/g,'').slice(0,2))}</i>${esc(n)}</span>`).join('')}</div></div>`).join('');
+  $('tools').innerHTML=TOOLS.map((g,i)=>`<section class="tcard"><header><h4>${esc(t.tgroups[i])}</h4><span>${String(g.length).padStart(2,'0')}</span></header><ul>${g.map(([n,r])=>`<li><b>${esc(n)}</b><em>${esc((t.troles||{})[r]||r)}</em></li>`).join('')}</ul></section>`).join('');
   $('steps').innerHTML=t.steps.map((s,i)=>`<div class="step rv in"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICONS[i]}</svg></div><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div></div>`).join('');
   $('vg').innerHTML=VIDEOS.map((v,i)=>`<div class="vc tilt rv" tabindex="0" role="button" data-v="${i}" aria-label="${esc(v.t)} ${v.n}">
     ${v.src?`<video muted loop playsinline preload="none" ${v.poster?`poster="${esc(v.poster)}"`:''} src="${esc(v.src)}"></video>`:'<div class="sh"></div>'}
