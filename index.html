@@ -1265,7 +1265,7 @@ async function turn(q,audio){busy=true;st('thinking');$('v-err').textContent='';
   await speakOut(a);if(live&&!saying&&!busy)st(muted?'idle':'listening',muted?VT[VL].muted:undefined);else if(!live)st('idle','')}
 async function start(){setVL(L);$('v-text').placeholder=VT[VL].typeq;$('v-err').textContent='';ai.classList.add('on');document.body.style.overflow='hidden';hist=[];reported=false;$('v-you').textContent='';
   if(!SR&&!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('v-cap').textContent=VT[VL].hi;$('v-err').textContent=VT[VL].nomic;st('idle','');return}
-  live=true;ai.classList.add('wave');setTimeout(()=>ai.classList.remove('wave'),2300);fetch('/api/chat').catch(()=>{});if(!(await earStart()))listen();await speakOut(VT[VL].hi);if(live&&!busy)st('listening')}
+  live=true;ai.classList.add('wave');setTimeout(()=>ai.classList.remove('wave'),2300);if(!(await earStart()))listen();await speakOut(VT[VL].hi);if(live&&!busy)st('listening')}
 let reported=false;
 function sendReport(){if(reported)return;const u=hist.filter(x=>x.role==='user'&&x.text);if(u.length<2)return;reported=true;const body=JSON.stringify({kind:'chat',messages:hist,lang:VL});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/report',new Blob([body],{type:'application/json'}))))fetch('/api/report',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body})}catch(e){}}
 addEventListener('pagehide',()=>{if(hist.length)sendReport()});
