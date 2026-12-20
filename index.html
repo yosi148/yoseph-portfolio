@@ -521,7 +521,7 @@ footer .soc svg{width:18px;height:18px}
 .z-rings circle:nth-child(2){stroke-dasharray:2 6}
 .z-head{position:absolute;left:clamp(20px,4vw,64px);top:clamp(18px,5vh,56px);z-index:1;pointer-events:none}
 .z-kick{display:block;font:600 clamp(14px,1.3vw,19px) var(--body);letter-spacing:.32em;text-transform:uppercase;color:#f1d28a;margin-bottom:-.2em;padding-left:.3em}
-.z-word{font:900 clamp(70px,15vw,250px)/.92 var(--disp);font-stretch:125%;letter-spacing:-.02em;white-space:nowrap;color:#fffaf0}
+.z-word{font:900 clamp(56px,min(15vw,calc(118vw / var(--n,6))),250px)/.92 var(--disp);font-stretch:125%;letter-spacing:-.02em;white-space:nowrap;color:#fffaf0}
 .z-word span{display:inline-block;background:linear-gradient(180deg,#fffaf0 35%,#f5efe38c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(40%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:calc(var(--i)*45ms)}
 .z-word.in span{transform:none;opacity:1}
 #hero.h5 .me2{position:absolute;left:47%;bottom:0;top:auto;height:95%;width:auto;max-width:none;transform:translateX(-50%);z-index:2;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent);filter:drop-shadow(0 30px 50px #000d);opacity:0;translate:0 30px;transition:opacity 1s .2s,translate 1.2s .2s cubic-bezier(.2,.8,.2,1)}
@@ -546,7 +546,7 @@ footer .soc svg{width:18px;height:18px}
 .z-prog{position:absolute;inset:-6px;border-radius:50%;pointer-events:none}
 @media(max-width:900px){
   #hero.h5{padding:78px 10px 10px}
-  .z-word{font-size:16.5vw}.z-kick{font-size:12px}
+  .z-word{font-size:min(15.5vw,calc(96vw / var(--n,6)))}.z-kick{font-size:12px}
   #hero.h5 .me2{left:50%;height:64%;bottom:96px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
   .z-count{display:none}.z-rings{right:-40%;width:130vw;top:58%}
   .z-cap{left:18px;right:18px;top:auto;bottom:96px;max-width:none;background:#0a0806b3;backdrop-filter:blur(10px);padding:14px 16px;border-radius:0 14px 14px 0}
@@ -604,6 +604,51 @@ footer .soc svg{width:18px;height:18px}
 .ric svg{width:17px;height:17px}
 .tcard li:hover .ric{background:#f1d28a;color:#1a1206}
 .tcard{border-color:#f1d28a2e;background:linear-gradient(180deg,#f1d28a0d,#ffffff03)}
+
+/* ---------- PHONE POLISH v2 ---------- */
+@media(max-width:640px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent)}
+  .filters::-webkit-scrollbar{display:none}.filters button{flex:none}
+  .gbar{flex-wrap:nowrap}
+  /* tools: compact two-column tiles */
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .tcard{padding:4px 14px 8px;border-radius:16px}
+  .tcard:first-child{grid-column:1/-1}
+  .tcard:first-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+  .tcard header{padding:12px 0 10px;gap:10px}
+  .tic{width:34px;height:34px;border-radius:10px}.tic svg{width:18px;height:18px}
+  .tcard h4{font-size:14px;line-height:1.2}
+  .tcard header span{font-size:11px}
+  .tcard li{padding:9px 0;gap:9px}
+  .ric{width:26px;height:26px;border-radius:8px}.ric svg{width:14px;height:14px}
+  .tcard b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tcard em{display:none}
+  .tcard:first-child li:nth-last-child(2){border-bottom:0}
+  .stats{gap:10px}.stat{padding:14px 12px}
+  .z-cap{padding:12px 14px}.z-title{font-size:19px!important}
+  #buddy{width:52px;height:64px}
+}
+
+/* ---------- PHONE HERO v2 ---------- */
+@media(max-width:900px){
+  #hero.h5{padding:76px 8px 8px}
+  .z-panel{border-radius:24px}
+  .z-head{left:0;right:0;top:22px;text-align:center}
+  .z-kick{padding-left:0;margin-bottom:2px;letter-spacing:.38em}
+  .z-shade{background:linear-gradient(180deg,#0a0806cc 0%,#0a080633 26%,transparent 46%,#0a0806e6 74%,#0a0806 100%)!important}
+  #hero.h5 .me2{height:60%!important;bottom:150px!important;left:50%!important;-webkit-mask-image:linear-gradient(#000 78%,transparent)!important;mask-image:linear-gradient(#000 78%,transparent)!important}
+  .y-arch,.y-arch2{width:58vw;height:44%;bottom:150px}.y-arch2{margin-left:14px;bottom:164px}
+  .y-s1{right:13vw;top:31%}
+  .z-rings{right:auto;left:50%;transform:translate(-50%,-50%);width:120vw;top:52%}
+  .z-cap{left:20px;right:20px;bottom:86px;top:auto;max-width:none;padding:0!important;border:0;background:none!important;backdrop-filter:none!important;text-align:center;border-radius:0}
+  .z-title{font-size:22px!important;text-shadow:0 2px 16px #000}
+  .z-cap p{display:none}
+  .z-go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:11px 22px;border-radius:999px;background:#f1d28a;color:#1a1206!important;border:0;font-size:14px}
+  .z-thumbs{bottom:20px;gap:14px}
+  .z-thumbs button{width:40px;height:40px;border-width:2px}
+  .z-thumbs button[aria-selected=true]{width:54px;height:54px;border-width:3px}
+}
+@media(max-width:900px) and (max-height:700px){#hero.h5{height:100svh;min-height:0}#hero.h5 .me2{height:52%!important;bottom:128px!important}.y-arch,.y-arch2{bottom:128px;height:40%}.y-arch2{bottom:142px}.z-title{font-size:19px!important}.z-cap{bottom:70px}.z-go{margin-top:8px;padding:9px 18px}.z-thumbs{bottom:12px}}
 </style>
 </head>
 <body class="lock">
@@ -805,7 +850,7 @@ design:P('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4
 vector:P('<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/><path d="M8 5.5h5a5 5 0 0 1 5 5V16"/>'),
 layout:P('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>')}})();
 const DESIGNS=[
- ['n57','Feres Food','Food'],['n69','Feres Food','Food'],['n58','Feres Food','Food'],['n70','Universal Property','RealEstate'],['n59','Feres Food','Food'],['n71','Universal Property','RealEstate'],['n82','Wabi Group','Concept'],['n01','Feres Transport','Ride-hailing'],['n39','Feres Delivery','Delivery'],['n20','Desk SMS','Tech'],['d09','Desk Digital Marketing','Concept'],['t1','YouTube thumbnail','Thumbnails'],['n60','Feres Food','Food'],['n72','Universal Property','RealEstate'],['n79','Universal Property','RealEstate'],['n16','Feres Transport','Ride-hailing'],['n40','Feres Delivery','Delivery'],['d08','Desk SMS','Tech'],['d10','Desk Digital Marketing','Concept'],['t2','YouTube thumbnail','Thumbnails'],['n61','Feres Food','Food'],['n73','Universal Property','RealEstate'],['n02','Feres Transport','Ride-hailing'],['n41','Feres Delivery','Delivery'],['n21','Desk SMS','Tech'],['n32','Holiday greeting','Concept'],['t3','YouTube thumbnail','Thumbnails'],['n62','Feres Food','Food'],['n74','Universal Property','RealEstate'],['n03','Feres Transport','Ride-hailing'],['n80','Universal Property','RealEstate'],['n42','Feres Delivery','Delivery'],['n22','Desk SMS','Tech'],['n33','Desk Digital Marketing','Concept'],['n63','Feres Food','Food'],['n75','Universal Property','RealEstate'],['n04','Feres Transport','Ride-hailing'],['n43','Feres Delivery','Delivery'],['n23','Desk SMS','Tech'],['n34','Desk Digital Marketing','Concept'],['n81','Wabi Group','Concept'],['n64','Feres Food','Food'],['n76','Universal Property','RealEstate'],['n05','Feres Transport','Ride-hailing'],['n44','Feres Delivery','Delivery'],['n24','Desk SMS','Tech'],['n35','Desk Digital Marketing','Concept'],['n77','Universal Property','RealEstate'],['n06','Feres Transport','Ride-hailing'],['n45','Feres Delivery','Delivery'],['n25','Desk SMS','Tech'],['n36','Desk Digital Marketing','Concept'],['n78','Universal Property','RealEstate'],['n07','Feres Transport','Ride-hailing'],['n47','Feres Delivery','Delivery'],['n26','Desk SMS','Tech'],['n37','Desk Digital Marketing','Concept'],['n08','Feres Transport','Ride-hailing'],['n48','Feres Delivery','Delivery'],['n27','Desk SMS','Tech'],['n38','Desk Digital Marketing','Concept'],['n09','Feres Transport','Ride-hailing'],['n50','Feres Delivery','Delivery'],['n28','Desk SMS','Tech'],['n10','Feres Transport','Ride-hailing'],['n51','Feres Delivery','Delivery'],['n29','Desk SMS','Tech'],['n11','Feres Transport','Ride-hailing'],['n52','Feres Delivery','Delivery'],['n30','Desk SMS','Tech'],['n15','Feres Transport','Ride-hailing'],['n54','Feres Delivery','Delivery'],['n31','Desk SMS','Tech'],['n12','Feres Transport','Ride-hailing'],['n55','Feres Delivery','Delivery'],['n49','Desk SMS','Tech'],['n17','Feres Transport','Ride-hailing'],['n56','Feres Delivery','Delivery'],['n53','E-birr','Tech'],['n18','Feres Transport','Ride-hailing'],['n65','Feres Delivery','Delivery'],['n19','Feres Transport','Ride-hailing'],['n66','Feres Delivery','Delivery'],['n13','Feres Transport','Ride-hailing'],['n67','Feres Delivery','Delivery'],['n14','Feres Transport','Ride-hailing'],['n68','Feres Delivery','Delivery'],['d01','Feres Transport','Ride-hailing'],['d04','Feres Transport','Ride-hailing'],['d11','Feres Transport','Ride-hailing'],['d06','Feres Transport','Ride-hailing'],['d07','Feres Transport','Ride-hailing'],['d02','Feres Transport','Ride-hailing'],['d03','Feres Transport','Ride-hailing'],['d05','Feres Transport','Ride-hailing'],['d12','Feres Transport','Ride-hailing'],['d13','Feres Transport','Ride-hailing'],['d14','Feres Transport','Ride-hailing'],['d15','Feres Transport','Ride-hailing']];
+ ['n83','Wabi Group','Concept'],['n57','Feres Food','Food'],['n69','Feres Food','Food'],['n58','Feres Food','Food'],['n70','Universal Property','RealEstate'],['n59','Feres Food','Food'],['n71','Universal Property','RealEstate'],['n82','Wabi Group','Concept'],['n01','Feres Transport','Ride-hailing'],['n39','Feres Delivery','Delivery'],['n20','Desk SMS','Tech'],['d09','Desk Digital Marketing','Concept'],['t1','YouTube thumbnail','Thumbnails'],['n60','Feres Food','Food'],['n72','Universal Property','RealEstate'],['n79','Universal Property','RealEstate'],['n16','Feres Transport','Ride-hailing'],['n40','Feres Delivery','Delivery'],['d08','Desk SMS','Tech'],['d10','Desk Digital Marketing','Concept'],['t2','YouTube thumbnail','Thumbnails'],['n61','Feres Food','Food'],['n73','Universal Property','RealEstate'],['n02','Feres Transport','Ride-hailing'],['n41','Feres Delivery','Delivery'],['n21','Desk SMS','Tech'],['n32','Holiday greeting','Concept'],['t3','YouTube thumbnail','Thumbnails'],['n62','Feres Food','Food'],['n74','Universal Property','RealEstate'],['n03','Feres Transport','Ride-hailing'],['n80','Universal Property','RealEstate'],['n42','Feres Delivery','Delivery'],['n22','Desk SMS','Tech'],['n33','Desk Digital Marketing','Concept'],['n63','Feres Food','Food'],['n75','Universal Property','RealEstate'],['n04','Feres Transport','Ride-hailing'],['n43','Feres Delivery','Delivery'],['n23','Desk SMS','Tech'],['n34','Desk Digital Marketing','Concept'],['n81','Wabi Group','Concept'],['n64','Feres Food','Food'],['n76','Universal Property','RealEstate'],['n05','Feres Transport','Ride-hailing'],['n44','Feres Delivery','Delivery'],['n24','Desk SMS','Tech'],['n35','Desk Digital Marketing','Concept'],['n77','Universal Property','RealEstate'],['n06','Feres Transport','Ride-hailing'],['n45','Feres Delivery','Delivery'],['n25','Desk SMS','Tech'],['n36','Desk Digital Marketing','Concept'],['n78','Universal Property','RealEstate'],['n07','Feres Transport','Ride-hailing'],['n47','Feres Delivery','Delivery'],['n26','Desk SMS','Tech'],['n37','Desk Digital Marketing','Concept'],['n08','Feres Transport','Ride-hailing'],['n48','Feres Delivery','Delivery'],['n27','Desk SMS','Tech'],['n38','Desk Digital Marketing','Concept'],['n09','Feres Transport','Ride-hailing'],['n50','Feres Delivery','Delivery'],['n28','Desk SMS','Tech'],['n10','Feres Transport','Ride-hailing'],['n51','Feres Delivery','Delivery'],['n29','Desk SMS','Tech'],['n11','Feres Transport','Ride-hailing'],['n52','Feres Delivery','Delivery'],['n30','Desk SMS','Tech'],['n15','Feres Transport','Ride-hailing'],['n54','Feres Delivery','Delivery'],['n31','Desk SMS','Tech'],['n12','Feres Transport','Ride-hailing'],['n55','Feres Delivery','Delivery'],['n49','Desk SMS','Tech'],['n17','Feres Transport','Ride-hailing'],['n56','Feres Delivery','Delivery'],['n53','E-birr','Tech'],['n18','Feres Transport','Ride-hailing'],['n65','Feres Delivery','Delivery'],['n19','Feres Transport','Ride-hailing'],['n66','Feres Delivery','Delivery'],['n13','Feres Transport','Ride-hailing'],['n67','Feres Delivery','Delivery'],['n14','Feres Transport','Ride-hailing'],['n68','Feres Delivery','Delivery'],['d01','Feres Transport','Ride-hailing'],['d04','Feres Transport','Ride-hailing'],['d11','Feres Transport','Ride-hailing'],['d06','Feres Transport','Ride-hailing'],['d07','Feres Transport','Ride-hailing'],['d02','Feres Transport','Ride-hailing'],['d03','Feres Transport','Ride-hailing'],['d05','Feres Transport','Ride-hailing'],['d12','Feres Transport','Ride-hailing'],['d13','Feres Transport','Ride-hailing'],['d14','Feres Transport','Ride-hailing'],['d15','Feres Transport','Ride-hailing']];
 
 const T={
 en:{skip:'Skip intro',n1:'Videos',n2:'Designs',n3:'About',n4:'Contact',tgs:'Telegram',tag:'Available for new projects',role:'Designer & AI video creator · Addis Ababa',fa1:'Based in Addis Ababa',fa2:'Amharic & English',fa3:'Feres Transport · Desk SMS',of:'of',
@@ -1015,12 +1060,12 @@ document.querySelector('.orbv').onclick=()=>{if(!busy&&SR){live=true;muted=false
     x=jump.x0+(T.x-jump.x0)*e;y=jump.y0+(T.y-jump.y0)*e-Math.sin(p*Math.PI)*h;bd.classList.add('walk');
     if(p>=1){bd.classList.remove('walk');const n=jump.next;jump=null;hop();n&&n()}}
   else if(mode==='perch'){const S=shoulder();x=S.x;y=S.y;bd.classList.remove('walk','run');pt+=dt;
-    if(pt>4+Math.random()*3){pt=0;const r=Math.random();if(r<.45)hop();else if(r<.75)hello();else{face=-face}}
+    if(pt>4+Math.random()*3){pt=0;const r=Math.random();if(r<.45)hop();else if(r<.75&&innerWidth>=640)hello();else{face=-face}}
     if(!heroOn()){mode='jump';jumpTo(()=>({x:Math.min(Math.max(x,8),W()),y:ground()}),()=>{mode='roam';pick(false)},800)}}
   else if(mode==='roam'){y=ground();
     if(!bd.classList.contains('say')&&!ai.classList.contains('on')){const d=tx-x;
       if(Math.abs(d)>2){face=d>0?1:-1;x+=Math.sign(d)*Math.min(Math.abs(d),speed*dt);bd.classList.add('walk');bd.classList.toggle('run',speed>150)}
-      else{bd.classList.remove('walk','run');idle+=dt;if(idle>2.5+Math.random()*3){idle=0;const r=Math.random();if(r<.3)hop();else if(r<.5)hello();else pick(false)}}}
+      else{bd.classList.remove('walk','run');idle+=dt;if(idle>2.5+Math.random()*3){idle=0;const r=Math.random();if(r<.3)hop();else if(r<.5&&innerWidth>=640)hello();else pick(false)}}}
     else bd.classList.remove('walk','run');
     if(heroOn()&&scrollY<innerHeight*.25){mode='jump';jumpTo(shoulder,()=>{mode='perch';pt=0},900)}}
   if(mode!=='hidden')place();requestAnimationFrame(loop)})(last);
@@ -1039,7 +1084,7 @@ let zi=0,zt=null;
 function zBuild(){['.z-blur .z-bgs','.z-sharp'].forEach((sel,k)=>{const w=document.querySelector(sel);w.innerHTML=ZS.map((z,i)=>k===1&&z.vid?`<video muted loop playsinline preload="none" poster="${z.bg}" data-src="${z.vid}"></video>`:`<img src="${z.bg}" alt="">`).join('')})}
 function zShow(i,user){zi=(i+ZS.length)%ZS.length;const sl=T[L].slides[zi];
   document.querySelectorAll('.z-bgs').forEach(w=>[...w.children].forEach((c,j)=>{c.classList.toggle('on',j===zi);if(c.tagName==='VIDEO'){if(j===zi&&!RM){if(!c.src)c.src=c.dataset.src;c.play().catch(()=>{})}else c.pause()}}));
-  $('zk').textContent=sl.k;const w=$('zw');w.classList.remove('in');w.innerHTML=[...sl.w].map((c,j)=>`<span style="--i:${j}">${c===' '?'&nbsp;':esc(c)}</span>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('in')));
+  $('zk').textContent=sl.k;const w=$('zw');w.style.setProperty('--n',sl.w.length);w.classList.remove('in');w.innerHTML=[...sl.w].map((c,j)=>`<span style="--i:${j}">${c===' '?'&nbsp;':esc(c)}</span>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('in')));
   $('zt').textContent=sl.t;$('zp').textContent=sl.p;const cap=$('zcap');cap.classList.remove('sw');void cap.offsetWidth;cap.classList.add('sw');
   $('zc').innerHTML=ZS.map((_,j)=>`<li><button aria-current="${j===zi}" data-z="${j}">${String(j+1).padStart(2,'0')}</button></li>`).join('');
   $('zth').innerHTML=ZS.map((z,j)=>`<button role="tab" aria-selected="${j===zi}" aria-label="Slide ${j+1}" data-z="${j}" style="background-image:url(${z.th})"></button>`).join('');
