@@ -539,7 +539,7 @@ footer .soc svg{width:18px;height:18px}
 .z-thumbs button{position:relative;width:56px;height:56px;border-radius:50%;padding:0;border:2px solid #f5efe3cc;background:center/cover;cursor:pointer;transition:width .5s,height .5s,border-color .3s;box-shadow:0 10px 24px -8px #000}
 .z-thumbs button[aria-selected=true]{width:118px;height:118px;border-width:4px;border-color:#fffaf0}
 .z-thumbs button[aria-selected=true]::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid #f1d28a99}
-.z-thumbs button[aria-selected=true]::after{content:"";position:absolute;right:calc(100% + 16px);top:50%;width:min(8vw,110px);height:2px;background:#fffaf0}
+.z-thumbs button[aria-selected=true]::after{content:"";position:absolute;right:calc(100% + 16px);top:50%;width:var(--lw,min(8vw,110px));height:2px;background:#fffaf0;transition:width .4s}
 .z-thumbs button:focus-visible{outline:2px solid #f1d28a;outline-offset:4px}
 .z-soc{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;display:flex;gap:26px}
 .z-soc a{color:#f5efe3cc;display:grid;place-items:center;width:40px;height:40px}.z-soc a:hover{color:#f1d28a}.z-soc svg{width:18px;height:18px}
@@ -664,6 +664,9 @@ footer .soc svg{width:18px;height:18px}
   .y-arch2{width:calc(58vw + 28px);height:calc(44% + 14px);bottom:150px;margin-left:0}
 }
 @media(max-width:900px) and (max-height:700px){#hero.h5{height:92svh!important;min-height:0!important}.y-arch2{bottom:128px;height:calc(40% + 14px)}}
+
+/* caption follows the active circle */
+@media(min-width:901px){.z-thumbs{transition:top .55s cubic-bezier(.2,.8,.2,1)}.z-cap .z-title,.z-cap p{text-shadow:0 2px 14px #000c}}
 </style>
 </head>
 <body class="lock">
@@ -1128,8 +1131,22 @@ function zShow(i,user){zi=(i+ZS.length)%ZS.length;const sl=T[L].slides[zi];
   $('zt').textContent=sl.t;$('zp').textContent=sl.p;const cap=$('zcap');cap.classList.remove('sw');void cap.offsetWidth;cap.classList.add('sw');
   $('zc').innerHTML=ZS.map((_,j)=>`<li><button aria-current="${j===zi}" data-z="${j}">${String(j+1).padStart(2,'0')}</button></li>`).join('');
   $('zth').innerHTML=ZS.map((z,j)=>`<button role="tab" aria-selected="${j===zi}" aria-label="Slide ${j+1}" data-z="${j}" style="background-image:url(${z.th})"></button>`).join('');
+  requestAnimationFrame(zAlign);
   clearTimeout(zt);if(!RM)zt=setTimeout(()=>zShow(zi+1),user?8000:(document.getElementById('intro')?.classList.contains('done')?4500:7000))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)zShow(+b.dataset.z,true)});
+/* keep the caption level with the active circle's line, and clear of the circles */
+let zAT=0;
+function zAlign(){const cap=$('zcap'),col=$('zth'),th=col&&col.querySelector('[aria-selected=true]');if(!cap||!th)return;
+  if(innerWidth<=900){col.style.top='';col.style.transform='';th.style.removeProperty('--lw');return}
+  const t=cap.querySelector('.z-title'),cy=cap.offsetTop+t.offsetTop+t.offsetHeight/2;
+  const bs=[...col.children],k=bs.indexOf(th),g=parseFloat(getComputedStyle(col).rowGap)||18,S=56,B=118;
+  const off=k*(S+g)+B/2;col.style.transform='none';col.style.top=Math.round(cy-off)+'px';
+  const L0=cap.getBoundingClientRect().left,cl=col.getBoundingClientRect().left+(col.offsetWidth-B)/2;
+  cap.style.maxWidth=Math.max(200,Math.min(320,cl-16-56-L0))+'px';
+  const R=Math.max(...[...cap.children].map(c=>{const r=document.createRange();r.selectNodeContents(c);return r.getBoundingClientRect().right}));
+  th.style.setProperty('--lw',Math.max(24,Math.round(cl-16-R-18))+'px')}
+addEventListener('resize',()=>{clearTimeout(zAT);zAT=setTimeout(zAlign,150)});
+
 zBuild();
 render();cf();
 /* name letters: continuous design strip across all letters */
