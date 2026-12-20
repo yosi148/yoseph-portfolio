@@ -1034,13 +1034,14 @@ function voiceFor(lang){const vs=speechSynthesis.getVoices();return vs.find(v=>v
 /* ---- fast voice loop: always listening, instant barge-in ---- */
 let saying='',player=null,sayDone=null,vOff=0,silT=0,ctlNow=null,ttsOK=true;
 const norm=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean);
-function isEcho(t){if(!saying)return false;const w=norm(t),s=new Set(norm(saying));if(!w.length)return true;return w.filter(x=>s.has(x)).length/w.length>=.6}
+let quietUntil=0;
+function isEcho(t){if(!saying)return Date.now()<quietUntil;const w=norm(t),s=new Set(norm(saying));const fresh=w.filter(x=>!s.has(x)&&x.length>1);return fresh.length<3||fresh.length/w.length<.6}
 function hush(){try{speechSynthesis.cancel()}catch(e){}if(player){try{player.pause()}catch(e){}player=null}saying='';if(sayDone){const f=sayDone;sayDone=null;f()}}
 async function geminiVoice(t){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
   const r=await fetch('/api/tts',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});clearTimeout(tm);
   if(!r.ok)throw new Error('tts');return URL.createObjectURL(await r.blob())}
 function speakOut(t){return new Promise(async res=>{$('v-cap').textContent=t;hush();sayDone=res;saying=t;st('speaking');
-  const am=/[\u1200-\u137F]/.test(t),done=()=>{if(sayDone===res){sayDone=null;saying='';res()}};
+  const am=/[\u1200-\u137F]/.test(t),done=()=>{if(sayDone===res){sayDone=null;saying='';quietUntil=Date.now()+900;if(rec)try{rec.abort()}catch(x){}res()}};
   if(am&&ttsOK){try{const url=await geminiVoice(t);if(sayDone!==res)return;player=new Audio(url);player.onended=player.onerror=done;await player.play();return}catch(e){if(e.message==='tts')ttsOK=false}}
   if(sayDone!==res)return;
   if(!window.speechSynthesis){done();return}
@@ -1052,10 +1053,10 @@ function heard(e){let parts=[];for(let k=vOff;k<e.results.length;k++){const x=e.
 function commit(t,n){vOff=n;clearTimeout(silT);if(!t)return;if(busy&&!saying){setTimeout(()=>commit(t,n),150);return}if(saying)hush();turn(t)}
 function listen(){if(!live||muted||rec)return;try{rec=new SR();rec.lang=VL==='am'?'am-ET':'en-US';rec.interimResults=true;rec.continuous=true;vOff=0;
   rec.onresult=e=>{const {text,fin}=heard(e);if(!text)return;
-    if(saying){if(isEcho(text)){if(fin)vOff=e.results.length;return}hush()}   // client spoke over her: stop instantly
+    if(saying||Date.now()<quietUntil){if(isEcho(text)){if(fin)vOff=e.results.length;return}hush()}   // client spoke over her: stop instantly
     else if(busy&&ctlNow){const c=ctlNow;ctlNow=null;busy=false;try{c.abort()}catch(x){}}                 // spoke while she was thinking: drop old answer
     $('v-you').textContent=text;st('listening');clearTimeout(silT);const n=e.results.length;
-    silT=setTimeout(()=>commit(text,n),fin?350:1100)};
+    silT=setTimeout(()=>commit(text,n),fin?250:900)};
   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('v-cap').textContent=VT[VL].deny;live=false;st('idle','')}else if(e.error==='network'||e.error==='language-not-supported'){$('v-err').textContent='⚠ Voice input: '+e.error+'. You can type below.';live=false;st('idle','')}};
   rec.onend=()=>{rec=null;if(live&&!muted)setTimeout(listen,60)};
   rec.start();if(!busy&&!saying)st('listening')}catch(e){rec=null;setTimeout(listen,400)}}
@@ -1071,7 +1072,7 @@ async function turn(q){busy=true;st('thinking');$('v-err').textContent='';$('v-y
   await speakOut(a);if(live&&!saying&&!busy)st(muted?'idle':'listening',muted?VT[VL].muted:undefined);else if(!live)st('idle','')}
 async function start(){setVL(L);$('v-text').placeholder=VT[VL].typeq;$('v-err').textContent='';ai.classList.add('on');document.body.style.overflow='hidden';hist=[];$('v-you').textContent='';
   if(!SR){$('v-cap').textContent=VT[VL].hi;$('v-err').textContent=VT[VL].nomic;st('idle','');return}
-  live=true;listen();await speakOut(VT[VL].hi);if(live&&!busy)st('listening')}
+  live=true;fetch('/api/chat').catch(()=>{});listen();await speakOut(VT[VL].hi);if(live&&!busy)st('listening')}
 function stop(){live=false;clearTimeout(silT);try{rec&&rec.abort()}catch(e){}rec=null;if(ctlNow){try{ctlNow.abort()}catch(e){}ctlNow=null}busy=false;hush();ai.classList.remove('on');document.body.style.overflow='';st('idle','')}
 $('buddy').onclick=start;
 $('v-form').onsubmit=e=>{e.preventDefault();const t=$('v-text').value.trim();if(!t)return;$('v-text').value='';if(ctlNow){const c=ctlNow;ctlNow=null;busy=false;try{c.abort()}catch(x){}}hush();turn(t)};
