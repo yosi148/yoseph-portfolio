@@ -20,7 +20,7 @@ export default async function handler(req, res) {
       method: "POST", signal: ctl.signal,
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: `Say this in natural, warm, fluent Amharic as a friendly young Ethiopian woman, at a quick, lively pace: ${text}` }] }],
+        contents: [{ parts: [{ text: body.lang === "en" ? `Say this in a warm, friendly young woman's voice, at a quick, lively pace: ${text}` : `Say this in natural, warm, fluent Amharic as a friendly young Ethiopian woman, at a quick, lively pace: ${text}` }] }],
         generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Aoede" } } } }
       })
     });

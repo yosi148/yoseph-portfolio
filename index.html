@@ -1030,22 +1030,24 @@ const VT={en:{listen:'Listening…',think:'Thinking…',speak:'Speaking…',mute
 const st=(k,txt)=>{ai.dataset.s=k;$('v-state').textContent=txt??(VT[VL][k==='listening'?'listen':k==='thinking'?'think':k==='speaking'?'speak':'']||'')};
 function setVL(l){VL=l;$('v-en').setAttribute('aria-pressed',l==='en');$('v-am').setAttribute('aria-pressed',l==='am');if(rec){try{rec.abort()}catch(e){}}}
 $('v-en').onclick=()=>setVL('en');$('v-am').onclick=()=>setVL('am');
-function voiceFor(lang){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.toLowerCase().startsWith(lang))}
+const FEM=/female|woman|samantha|victoria|karen|moira|tessa|fiona|veena|zira|aria|jenny|michelle|emma|ava|allison|susan|serena|salli|joanna|kendra|libby|sonia|natasha|google uk english female|google us english/i,MALE=/\bmale\b|daniel|alex|fred|david|mark|guy|george|ryan|thomas|aaron|arthur|oliver|james/i;
+function voiceFor(lang){const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang));return vs.find(v=>/female/i.test(v.name))||vs.find(v=>FEM.test(v.name)&&!MALE.test(v.name.replace(/female/i,'')))||null}
 /* ---- fast voice loop: always listening, instant barge-in ---- */
 let saying='',player=null,sayDone=null,vOff=0,silT=0,ctlNow=null,ttsOK=true;
 const norm=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean);
 let quietUntil=0;
 function isEcho(t){if(!saying)return Date.now()<quietUntil;const w=norm(t),s=new Set(norm(saying));const fresh=w.filter(x=>!s.has(x)&&x.length>1);return fresh.length<3||fresh.length/w.length<.6}
 function hush(){try{speechSynthesis.cancel()}catch(e){}if(player){try{player.pause()}catch(e){}player=null}saying='';if(sayDone){const f=sayDone;sayDone=null;f()}}
-async function geminiVoice(t){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
-  const r=await fetch('/api/tts',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});clearTimeout(tm);
+async function geminiVoice(t,lg){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+  const r=await fetch('/api/tts',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,lang:lg})});clearTimeout(tm);
   if(!r.ok)throw new Error('tts');return URL.createObjectURL(await r.blob())}
 function speakOut(t){return new Promise(async res=>{$('v-cap').textContent=t;hush();sayDone=res;saying=t;st('speaking');
   const am=/[\u1200-\u137F]/.test(t),done=()=>{if(sayDone===res){sayDone=null;saying='';quietUntil=Date.now()+900;if(rec)try{rec.abort()}catch(x){}res()}};
-  if(am&&ttsOK){try{const url=await geminiVoice(t);if(sayDone!==res)return;player=new Audio(url);player.onended=player.onerror=done;await player.play();return}catch(e){if(e.message==='tts')ttsOK=false}}
+  const fv=!am&&window.speechSynthesis?voiceFor('en'):null;
+  if((am||!fv)&&ttsOK){try{const url=await geminiVoice(t,am?'am':'en');if(sayDone!==res)return;player=new Audio(url);player.onended=player.onerror=done;await player.play();return}catch(e){if(e.message==='tts')ttsOK=false}}
   if(sayDone!==res)return;
   if(!window.speechSynthesis){done();return}
-  try{const u=new SpeechSynthesisUtterance(t);u.lang=am?'am-ET':'en-US';const v=voiceFor(am?'am':'en');if(v)u.voice=v;u.rate=1.08;
+  try{const u=new SpeechSynthesisUtterance(t);u.lang=am?'am-ET':'en-US';const v=voiceFor(am?'am':'en');if(v)u.voice=v;else u.pitch=1.25;u.rate=1.08;
     u.onend=u.onerror=done;speechSynthesis.speak(u);setTimeout(done,Math.max(4000,t.length*95))}catch(e){done()}})}
 function heard(e){let parts=[];for(let k=vOff;k<e.results.length;k++){const x=e.results[k][0].transcript.trim();if(!x)continue;
     if(parts.length&&x.toLowerCase().startsWith(parts[parts.length-1].toLowerCase()))parts[parts.length-1]=x;else parts.push(x)}
@@ -1065,7 +1067,7 @@ async function turn(q){busy=true;st('thinking');$('v-err').textContent='';$('v-y
   try{const r=await fetch('/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-8),lang:VL,voice:true})});clearTimeout(tm);
     let d={};try{d=await r.json()}catch(x){}
     if(!r.ok){$('v-err').textContent='⚠ '+(d.detail||d.error||('Error '+r.status));throw new Error(r.status===404?'off':'err')}
-    a=String(d.reply||'').trim()||VT[VL].err;ans={role:'model',text:a};hist.push(ans)}
+    a=String(d.reply||'').trim()||VT[VL].err;ans={role:'model',text:a};hist.push(ans);const nl=/[\u1200-\u137F]/.test(a)?'am':'en';if(nl!==VL)setVL(nl)}
   catch(e){clearTimeout(tm);if(ctlNow!==ctl){hist=hist.filter(x=>x!==me);return}   // replaced by a newer question
     if(!$('v-err').textContent)$('v-err').textContent='⚠ '+(e.name==='AbortError'?'No answer in time. Check your internet and try again.':e.message==='off'?'Assistant server not found':'Network problem');a=e.message==='off'?VT[VL].off:VT[VL].err;hist=hist.filter(x=>x!==me)}
   if(ctlNow!==ctl){hist=hist.filter(x=>x!==me&&x!==ans);return}ctlNow=null;busy=false;
