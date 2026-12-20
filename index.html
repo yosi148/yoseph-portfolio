@@ -649,6 +649,21 @@ footer .soc svg{width:18px;height:18px}
   .z-thumbs button[aria-selected=true]{width:54px;height:54px;border-width:3px}
 }
 @media(max-width:900px) and (max-height:700px){#hero.h5{height:100svh;min-height:0}#hero.h5 .me2{height:52%!important;bottom:128px!important}.y-arch,.y-arch2{bottom:128px;height:40%}.y-arch2{bottom:142px}.z-title{font-size:19px!important}.z-cap{bottom:70px}.z-go{margin-top:8px;padding:9px 18px}.z-thumbs{bottom:12px}}
+
+/* ---------- HERO ALIGN v3 ---------- */
+#hero.h5 .me2{left:50%!important}
+.y-arch,.y-arch2{left:50%}
+.y-arch2{margin-left:0;bottom:0;width:calc(min(30vw,420px) + 44px);height:calc(68% + 22px);border:1.5px solid #f1d28a80;background:none}
+.y-ring{left:calc(50% - min(15vw,210px) - 120px)}
+.z-soc{left:clamp(20px,4vw,64px);bottom:clamp(22px,3vw,40px);transform:none;gap:12px}
+.z-soc a{width:52px;height:52px;border-radius:50%;background:#ffffff0d;border:1px solid #f1d28a55;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5efe3;transition:background .3s,color .3s,transform .3s}
+.z-soc a:hover{background:#f1d28a;color:#1a1206;transform:translateY(-3px)}
+.z-soc svg{width:22px;height:22px}
+@media(max-width:900px){
+  #hero.h5{height:86svh!important;min-height:560px!important}
+  .y-arch2{width:calc(58vw + 28px);height:calc(44% + 14px);bottom:150px;margin-left:0}
+}
+@media(max-width:900px) and (max-height:700px){#hero.h5{height:92svh!important;min-height:0!important}.y-arch2{bottom:128px;height:calc(40% + 14px)}}
 </style>
 </head>
 <body class="lock">
@@ -1110,7 +1125,7 @@ function zShow(i,user){zi=(i+ZS.length)%ZS.length;const sl=T[L].slides[zi];
   $('zt').textContent=sl.t;$('zp').textContent=sl.p;const cap=$('zcap');cap.classList.remove('sw');void cap.offsetWidth;cap.classList.add('sw');
   $('zc').innerHTML=ZS.map((_,j)=>`<li><button aria-current="${j===zi}" data-z="${j}">${String(j+1).padStart(2,'0')}</button></li>`).join('');
   $('zth').innerHTML=ZS.map((z,j)=>`<button role="tab" aria-selected="${j===zi}" aria-label="Slide ${j+1}" data-z="${j}" style="background-image:url(${z.th})"></button>`).join('');
-  clearTimeout(zt);if(!RM)zt=setTimeout(()=>zShow(zi+1),user?14000:(document.getElementById('intro')?.classList.contains('done')?8000:12000))}
+  clearTimeout(zt);if(!RM)zt=setTimeout(()=>zShow(zi+1),user?8000:(document.getElementById('intro')?.classList.contains('done')?4500:7000))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)zShow(+b.dataset.z,true)});
 zBuild();
 render();cf();
