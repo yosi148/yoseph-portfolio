@@ -83,6 +83,7 @@ DIFFICULT OR FRUSTRATED VISITORS
 `.trim();
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const BACKUPS = (process.env.GEMINI_BACKUP_MODELS || "gemini-flash-latest,gemini-flash-lite-latest").split(",").map(x => x.trim()).filter(Boolean);
 
 // Sends a lead the assistant collected to Yoseph's Telegram (same bot as the contact form).
 async function sendLead(l) {
@@ -113,17 +114,21 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "No question" });
 
     const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 25000);
-    const call = (LVL) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+    const call = (LVL, M = MODEL) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${M}:generateContent`, {
       method: "POST", signal: ctl.signal,
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         system_instruction: { parts: [{ text: SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Answer fast and simple: ONE short sentence, two at most, under 25 words. Ask at most one question. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + (body.lang === "am" ? "\nThe visitor chose Amharic: reply in Amharic." : "") }] },
         contents,
-        generationConfig: { maxOutputTokens: body.voice ? 800 : 2048, thinkingConfig: { thinkingLevel: LVL } }
+        generationConfig: LVL ? { maxOutputTokens: body.voice ? 800 : 2048, thinkingConfig: { thinkingLevel: LVL } } : { maxOutputTokens: body.voice ? 800 : 2048 }
       })
     });
+    // Busy-proof: retry, then fall back to backup models so the visitor always gets an answer
+    const busy = st => st === 429 || st === 500 || st === 503 || st === 504;
     let r = await call(body.voice ? "minimal" : "low");
     if (!r.ok && body.voice && r.status === 400) r = await call("low");
+    if (!r.ok && busy(r.status)) { await new Promise(x => setTimeout(x, 500)); r = await call("low"); }
+    for (const B of BACKUPS) { if (r.ok || !(busy(r.status) || r.status === 404 || r.status === 400)) break; try { r = await call(null, B); } catch (e) {} }
     clearTimeout(timer);
     if (!r.ok) {
       const t = await r.text(); console.error(t);
