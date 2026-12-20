@@ -1016,28 +1016,50 @@ const st=(k,txt)=>{ai.dataset.s=k;$('v-state').textContent=txt??(VT[VL][k==='lis
 function setVL(l){VL=l;$('v-en').setAttribute('aria-pressed',l==='en');$('v-am').setAttribute('aria-pressed',l==='am');if(rec){try{rec.abort()}catch(e){}}}
 $('v-en').onclick=()=>setVL('en');$('v-am').onclick=()=>setVL('am');
 function voiceFor(lang){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.toLowerCase().startsWith(lang))}
-function speakOut(t){return new Promise(res=>{$('v-cap').textContent=t;if(!window.speechSynthesis){res();return}
-  try{speechSynthesis.cancel();const am=/[\u1200-\u137F]/.test(t),u=new SpeechSynthesisUtterance(t);u.lang=am?'am-ET':'en-US';const v=voiceFor(am?'am':'en');if(v)u.voice=v;u.rate=1;
-    st('speaking');u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,Math.max(4000,t.length*90))}catch(e){res()}})}
-function listen(){if(!live||muted||busy)return;try{rec=new SR();rec.lang=VL==='am'?'am-ET':'en-US';rec.interimResults=true;rec.continuous=false;
-  let final='';rec.onresult=e=>{let t='';for(const r of e.results){t+=r[0].transcript;if(r.isFinal)final=t}$('v-you').textContent=t};
+/* ---- fast voice loop: always listening, instant barge-in ---- */
+let saying='',player=null,sayDone=null,vOff=0,silT=0,ctlNow=null,ttsOK=true;
+const norm=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean);
+function isEcho(t){if(!saying)return false;const w=norm(t),s=new Set(norm(saying));if(!w.length)return true;return w.filter(x=>s.has(x)).length/w.length>=.6}
+function hush(){try{speechSynthesis.cancel()}catch(e){}if(player){try{player.pause()}catch(e){}player=null}saying='';if(sayDone){const f=sayDone;sayDone=null;f()}}
+async function geminiVoice(t){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+  const r=await fetch('/api/tts',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});clearTimeout(tm);
+  if(!r.ok)throw new Error('tts');return URL.createObjectURL(await r.blob())}
+function speakOut(t){return new Promise(async res=>{$('v-cap').textContent=t;hush();sayDone=res;saying=t;st('speaking');
+  const am=/[\u1200-\u137F]/.test(t),done=()=>{if(sayDone===res){sayDone=null;saying='';res()}};
+  if(am&&ttsOK){try{const url=await geminiVoice(t);if(sayDone!==res)return;player=new Audio(url);player.onended=player.onerror=done;await player.play();return}catch(e){if(e.message==='tts')ttsOK=false}}
+  if(sayDone!==res)return;
+  if(!window.speechSynthesis){done();return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang=am?'am-ET':'en-US';const v=voiceFor(am?'am':'en');if(v)u.voice=v;u.rate=1.08;
+    u.onend=u.onerror=done;speechSynthesis.speak(u);setTimeout(done,Math.max(4000,t.length*95))}catch(e){done()}})}
+function heard(e){let parts=[];for(let k=vOff;k<e.results.length;k++){const x=e.results[k][0].transcript.trim();if(!x)continue;
+    if(parts.length&&x.toLowerCase().startsWith(parts[parts.length-1].toLowerCase()))parts[parts.length-1]=x;else parts.push(x)}
+  return {text:parts.join(' ').trim(),fin:e.results.length>vOff&&e.results[e.results.length-1].isFinal}}
+function commit(t,n){vOff=n;clearTimeout(silT);if(!t)return;if(busy&&!saying){setTimeout(()=>commit(t,n),150);return}if(saying)hush();turn(t)}
+function listen(){if(!live||muted||rec)return;try{rec=new SR();rec.lang=VL==='am'?'am-ET':'en-US';rec.interimResults=true;rec.continuous=true;vOff=0;
+  rec.onresult=e=>{const {text,fin}=heard(e);if(!text)return;
+    if(saying){if(isEcho(text)){if(fin)vOff=e.results.length;return}hush()}   // client spoke over her: stop instantly
+    else if(busy&&ctlNow){const c=ctlNow;ctlNow=null;busy=false;try{c.abort()}catch(x){}}                 // spoke while she was thinking: drop old answer
+    $('v-you').textContent=text;st('listening');clearTimeout(silT);const n=e.results.length;
+    silT=setTimeout(()=>commit(text,n),fin?350:1100)};
   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('v-cap').textContent=VT[VL].deny;live=false;st('idle','')}else if(e.error==='network'||e.error==='language-not-supported'){$('v-err').textContent='⚠ Voice input: '+e.error+'. You can type below.';live=false;st('idle','')}};
-  rec.onend=()=>{rec=null;if(!live)return;if(final.trim())turn(final.trim());else setTimeout(listen,250)};
-  st('listening');rec.start()}catch(e){setTimeout(listen,600)}}
-async function turn(q){busy=true;st('thinking');$('v-err').textContent='';$('v-you').textContent=q;hist.push({role:'user',text:q});let a,keepLive=live;
-  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
-  try{const r=await fetch('/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10),lang:VL,voice:true})});clearTimeout(tm);
+  rec.onend=()=>{rec=null;if(live&&!muted)setTimeout(listen,60)};
+  rec.start();if(!busy&&!saying)st('listening')}catch(e){rec=null;setTimeout(listen,400)}}
+async function turn(q){busy=true;st('thinking');$('v-err').textContent='';$('v-you').textContent=q;const me={role:'user',text:q};hist.push(me);let a,ans=null;
+  const ctl=new AbortController();ctlNow=ctl;const tm=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch('/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-8),lang:VL,voice:true})});clearTimeout(tm);
     let d={};try{d=await r.json()}catch(x){}
     if(!r.ok){$('v-err').textContent='⚠ '+(d.detail||d.error||('Error '+r.status));throw new Error(r.status===404?'off':'err')}
-    a=String(d.reply||'').trim()||VT[VL].err;hist.push({role:'model',text:a})}
-  catch(e){clearTimeout(tm);if(!$('v-err').textContent)$('v-err').textContent='⚠ '+(e.name==='AbortError'?'No answer after 30 seconds. Check your internet and try again.':e.message==='off'?'Assistant server not found':'Network problem');a=e.message==='off'?VT[VL].off:VT[VL].err;hist.pop()}
-  await speakOut(a);busy=false;if(live&&keepLive)listen();else st('idle','')}
+    a=String(d.reply||'').trim()||VT[VL].err;ans={role:'model',text:a};hist.push(ans)}
+  catch(e){clearTimeout(tm);if(ctlNow!==ctl){hist=hist.filter(x=>x!==me);return}   // replaced by a newer question
+    if(!$('v-err').textContent)$('v-err').textContent='⚠ '+(e.name==='AbortError'?'No answer in time. Check your internet and try again.':e.message==='off'?'Assistant server not found':'Network problem');a=e.message==='off'?VT[VL].off:VT[VL].err;hist=hist.filter(x=>x!==me)}
+  if(ctlNow!==ctl){hist=hist.filter(x=>x!==me&&x!==ans);return}ctlNow=null;busy=false;
+  await speakOut(a);if(live&&!saying&&!busy)st(muted?'idle':'listening',muted?VT[VL].muted:undefined);else if(!live)st('idle','')}
 async function start(){setVL(L);$('v-text').placeholder=VT[VL].typeq;$('v-err').textContent='';ai.classList.add('on');document.body.style.overflow='hidden';hist=[];$('v-you').textContent='';
   if(!SR){$('v-cap').textContent=VT[VL].hi;$('v-err').textContent=VT[VL].nomic;st('idle','');return}
-  live=true;await speakOut(VT[VL].hi);if(live)listen()}
-function stop(){live=false;try{rec&&rec.abort()}catch(e){}try{speechSynthesis.cancel()}catch(e){}ai.classList.remove('on');document.body.style.overflow='';st('idle','')}
+  live=true;listen();await speakOut(VT[VL].hi);if(live&&!busy)st('listening')}
+function stop(){live=false;clearTimeout(silT);try{rec&&rec.abort()}catch(e){}rec=null;if(ctlNow){try{ctlNow.abort()}catch(e){}ctlNow=null}busy=false;hush();ai.classList.remove('on');document.body.style.overflow='';st('idle','')}
 $('buddy').onclick=start;
-$('v-form').onsubmit=e=>{e.preventDefault();const t=$('v-text').value.trim();if(!t||busy)return;$('v-text').value='';try{rec&&rec.abort()}catch(x){}turn(t)};
+$('v-form').onsubmit=e=>{e.preventDefault();const t=$('v-text').value.trim();if(!t)return;$('v-text').value='';if(ctlNow){const c=ctlNow;ctlNow=null;busy=false;try{c.abort()}catch(x){}}hush();turn(t)};
 document.querySelector('.orbv').onclick=()=>{if(!busy&&SR){live=true;muted=false;$('v-mute').setAttribute('aria-pressed',false);listen()}};
 /* buddy: pops out of the intro folder, perches on Yoseph's shoulder, leaps down to roam when you scroll, jumps back up at the top */
 {const bd=$('buddy');let x=innerWidth-120,y=innerHeight-140,tx=x,face=-1,last=performance.now(),idle=0,speed=70,ly=scrollY,mode='hidden',jump=null,pt=0;
@@ -1074,7 +1096,7 @@ document.querySelector('.orbv').onclick=()=>{if(!busy&&SR){live=true;muted=false
    clearTimeout(bd._t);bd._t=setTimeout(()=>bd.style.setProperty('--lean','0deg'),180)},{passive:true});
  addEventListener('resize',()=>{if(mode==='roam'||mode==='still'){x=Math.min(x,W());tx=Math.min(tx,W());y=ground()}});
  }$('v-end').onclick=stop;
-$('v-mute').onclick=e=>{muted=!muted;e.currentTarget.setAttribute('aria-pressed',muted);if(muted){try{rec&&rec.abort()}catch(x){}st('idle',VT[VL].muted)}else listen()};
+$('v-mute').onclick=e=>{muted=!muted;e.currentTarget.setAttribute('aria-pressed',muted);if(muted){try{rec&&rec.abort()}catch(x){}rec=null;st('idle',VT[VL].muted)}else listen()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ai.classList.contains('on'))stop()});
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 

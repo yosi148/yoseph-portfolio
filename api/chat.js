@@ -113,15 +113,17 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "No question" });
 
     const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 25000);
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+    const call = (LVL) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: "POST", signal: ctl.signal,
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Use 1 to 2 short, natural sentences. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + (body.lang === "am" ? "\nThe visitor chose Amharic: reply in Amharic." : "") }] },
+        system_instruction: { parts: [{ text: SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Answer fast and simple: ONE short sentence, two at most, under 25 words. Ask at most one question. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + (body.lang === "am" ? "\nThe visitor chose Amharic: reply in Amharic." : "") }] },
         contents,
-        generationConfig: { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } }
+        generationConfig: { maxOutputTokens: body.voice ? 800 : 2048, thinkingConfig: { thinkingLevel: LVL } }
       })
     });
+    let r = await call(body.voice ? "minimal" : "low");
+    if (!r.ok && body.voice && r.status === 400) r = await call("low");
     clearTimeout(timer);
     if (!r.ok) {
       const t = await r.text(); console.error(t);
