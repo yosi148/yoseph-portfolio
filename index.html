@@ -1124,13 +1124,13 @@ async function earStart(){if(!navigator.mediaDevices||!window.AudioContext&&!win
     proc.onaudioprocess=e=>{if(ear!==E||!live)return;const x=new Float32Array(e.inputBuffer.getChannelData(0));let q=0;for(let i=0;i<x.length;i++)q+=x[i]*x[i];const rms=Math.sqrt(q/x.length),dt=x.length/sr*1000;
       if(muted){E.talk=false;E.pre=[];return}
       const echo=saying||Date.now()<quietUntil,thr=echo?Math.max(E.floor*6,.05):Math.max(E.floor*3.2,.014);
-      if(!E.talk){E.pre.push(x);if(E.pre.length*dt>500)E.pre.shift();
+      if(!E.talk){E.pre.push(x);if(E.pre.length*dt>700)E.pre.shift();
         if(rms>thr){E.above+=dt;if(E.above>=(echo?260:110)){E.talk=true;E.seg=E.pre.slice();E.pre=[];E.dur=E.seg.length*dt;E.voiced=E.above;E.sil=0;
             if(saying)hush();else if(busy&&ctlNow){const c=ctlNow;ctlNow=null;busy=false;try{c.abort()}catch(z){}}
             st('listening');$('v-you').textContent='…'}}
         else{E.above=0;E.floor=E.floor*.97+Math.min(rms,.05)*.03}}
-      else{E.seg.push(x);E.dur+=dt;if(rms<thr*.6)E.sil+=dt;else{E.sil=0;E.voiced+=dt}
-        if(E.sil>=600||E.dur>15000){E.talk=false;E.above=0;const seg=E.seg;E.seg=[];
+      else{E.seg.push(x);E.dur+=dt;if(rms<thr*.45)E.sil+=dt;else{E.sil=0;E.voiced+=dt}
+        if(E.sil>=(E.voiced<1200?900:750)||E.dur>20000){E.talk=false;E.above=0;const seg=E.seg;E.seg=[];
           if(E.voiced>=280){const b64=wavB64(seg,sr);turn('',b64)}else if(!busy&&!saying)st('listening')}}};
     return true}catch(e){return false}}
 function earStop(){if(!ear)return;try{ear.proc.onaudioprocess=null;ear.stream.getTracks().forEach(t=>t.stop());ear.ctx.close()}catch(e){}ear=null}

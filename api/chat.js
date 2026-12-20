@@ -120,6 +120,7 @@ DIFFICULT OR FRUSTRATED VISITORS
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const VOICE_MODEL = process.env.GEMINI_VOICE_MODEL || "gemini-flash-lite-latest";
+const EAR_MODEL = process.env.GEMINI_EAR_MODEL || "gemini-flash-latest";
 const BACKUPS = (process.env.GEMINI_BACKUP_MODELS || "gemini-flash-latest,gemini-flash-lite-latest").split(",").map(x => x.trim()).filter(Boolean);
 
 // Sends a lead the assistant collected to Yoseph's Telegram (same bot as the contact form).
@@ -152,7 +153,7 @@ export default async function handler(req, res) {
     if (!contents.length || contents[contents.length - 1].role !== "user")
       return res.status(400).json({ error: "No question" });
 
-    const sys = SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Answer fast and simple: ONE short sentence, two at most, under 25 words. Ask at most one question. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + "\n\nLANGUAGE: You are fully bilingual in English and Amharic. Always reply in the language of the visitor's LAST message (Amharic script or Amharic words -> Amharic; English -> English). If they ask you to switch language, switch at once. When you reply in Amharic, use pure, natural spoken Amharic only: no English words or English phrases (no 'call to action', 'package', 'okay' etc.), write prices as numbers with ብር, and keep brand names as they are. " + (body.lang === "am" ? "The visitor's microphone is set to Amharic, so prefer Amharic when unsure." : "") + (au ? "\n\nAUDIO INPUT: the visitor's latest message is a voice recording. Listen carefully and detect the language they actually SPOKE (Amharic or English). Start your output with exactly what they said, written in the language and script they spoke (Amharic in Ge'ez/Ethiopic script), between << and >>. Then give your reply in THAT SAME language. If the recording has no clear speech (noise, cough, silence, or your own voice), output only <<>> and nothing else." : "") + (body.voice ? "\nThe visitor's words come from speech recognition and may contain mis-heard words (for example 'Dole' for Bole). Never mention typos or spelling; just understand the meaning and carry on." : "");
+    const sys = SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Answer fast and simple: ONE short sentence, two at most, under 25 words. Ask at most one question. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + "\n\nLANGUAGE: You are fully bilingual in English and Amharic. Always reply in the language of the visitor's LAST message (Amharic script or Amharic words -> Amharic; English -> English). If they ask you to switch language, switch at once. When you reply in Amharic, use pure, natural spoken Amharic only: no English words or English phrases (no 'call to action', 'package', 'okay' etc.), write prices as numbers with ብር, and keep brand names as they are. " + (body.lang === "am" ? "The visitor's microphone is set to Amharic, so prefer Amharic when unsure." : "") + (au ? "\n\nAUDIO INPUT: the visitor's latest message is a voice recording. Listen carefully and detect the language they actually SPOKE (Amharic or English). Start your output with exactly what they said, written in the language and script they spoke (Amharic in Ge'ez/Ethiopic script), between << and >>. Then give your reply in THAT SAME language. Listen sharply to every word, including quiet word endings. The visitor is in Ethiopia: expect Addis Ababa places (Bole, Piassa, Kazanchis, Megenagna, Merkato, Sarbet, Mexico, CMC, Ayat, Gerji, Summit, Jemo, Lebu, 4 Kilo, 6 Kilo, 22, Bisrate Gebriel), Ethiopian names, Ethiopian brands (Feres, Ride, Telebirr, CBE, Awash, Abyssinia, Safaricom, Ethio telecom) and Amharic business words (ካፌ, ሬስቶራንት, ሱቅ, ቡቲክ, ሆቴል, ብር). When a word sounds like one of these, write it correctly. If an important word is truly unclear, ask them briefly to repeat just that part instead of guessing. If the recording has no clear speech (noise, cough, silence, or your own voice), output only <<>> and nothing else." : "") + (body.voice ? "\nThe visitor's words come from speech recognition and may contain mis-heard words (for example 'Dole' for Bole). Never mention typos or spelling; just understand the meaning and carry on." : "");
     const max = body.voice ? 400 : 2048;
     const cfg = t => t === "off" ? { maxOutputTokens: max, thinkingConfig: { thinkingBudget: 0 } } : t ? { maxOutputTokens: t === "low" ? 2048 : 800, thinkingConfig: { thinkingLevel: t } } : { maxOutputTokens: max };
     const call = async (M, t, ms) => {
@@ -167,7 +168,9 @@ export default async function handler(req, res) {
       finally { clearTimeout(tm); }
     };
     // Try a chain of models until one answers (busy, timeout, or unknown model -> next one)
-    const plan = body.voice
+    const plan = au
+      ? [[EAR_MODEL, "off", 8000], [EAR_MODEL, "minimal", 8000], [VOICE_MODEL, "off", 7000], [VOICE_MODEL, null, 7000], [MODEL, "minimal", 9000]]
+      : body.voice
       ? [[VOICE_MODEL, "off", 6000], [VOICE_MODEL, null, 6000], [MODEL, "minimal", 8000], ...BACKUPS.filter(b => b !== VOICE_MODEL).map(b => [b, null, 8000])]
       : [[MODEL, "low", 12000], ...BACKUPS.map(b => [b, null, 9000])];
     const t0 = Date.now(), errs = [];
