@@ -120,10 +120,12 @@ export default async function handler(req, res) {
     const contents = msgs
       .filter(m => m && typeof m.text === "string" && m.text.trim())
       .map(m => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: m.text.slice(0, 1200) }] }));
+    const au = body.voice && body.audio && typeof body.audio.data === "string" && body.audio.data.length < 3_000_000 ? body.audio : null;
+    if (au) contents.push({ role: "user", parts: [{ inline_data: { mime_type: au.mime || "audio/wav", data: au.data } }, { text: "(This is the visitor's spoken message.)" }] });
     if (!contents.length || contents[contents.length - 1].role !== "user")
       return res.status(400).json({ error: "No question" });
 
-    const sys = SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Answer fast and simple: ONE short sentence, two at most, under 25 words. Ask at most one question. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + "\n\nLANGUAGE: You are fully bilingual in English and Amharic. Always reply in the language of the visitor's LAST message (Amharic script or Amharic words -> Amharic; English -> English). If they ask you to switch language, switch at once. " + (body.lang === "am" ? "The visitor's microphone is set to Amharic, so prefer Amharic when unsure." : "") + (body.voice ? "\nThe visitor's words come from speech recognition and may contain mis-heard words (for example 'Dole' for Bole). Never mention typos or spelling; just understand the meaning and carry on." : "");
+    const sys = SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Answer fast and simple: ONE short sentence, two at most, under 25 words. Ask at most one question. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + "\n\nLANGUAGE: You are fully bilingual in English and Amharic. Always reply in the language of the visitor's LAST message (Amharic script or Amharic words -> Amharic; English -> English). If they ask you to switch language, switch at once. When you reply in Amharic, use pure, natural spoken Amharic only: no English words or English phrases (no 'call to action', 'package', 'okay' etc.), write prices as numbers with ብር, and keep brand names as they are. " + (body.lang === "am" ? "The visitor's microphone is set to Amharic, so prefer Amharic when unsure." : "") + (au ? "\n\nAUDIO INPUT: the visitor's latest message is a voice recording. Listen carefully and detect the language they actually SPOKE (Amharic or English). Start your output with exactly what they said, written in the language and script they spoke (Amharic in Ge'ez/Ethiopic script), between << and >>. Then give your reply in THAT SAME language. If the recording has no clear speech (noise, cough, silence, or your own voice), output only <<>> and nothing else." : "") + (body.voice ? "\nThe visitor's words come from speech recognition and may contain mis-heard words (for example 'Dole' for Bole). Never mention typos or spelling; just understand the meaning and carry on." : "");
     const max = body.voice ? 400 : 2048;
     const cfg = t => t === "off" ? { maxOutputTokens: max, thinkingConfig: { thinkingBudget: 0 } } : t ? { maxOutputTokens: t === "low" ? 2048 : 800, thinkingConfig: { thinkingLevel: t } } : { maxOutputTokens: max };
     const call = async (M, t, ms) => {
@@ -154,13 +156,17 @@ export default async function handler(req, res) {
     if (!r || !r.ok) return res.status(502).json({ error: "Gemini error", detail: errs.join(" | ").slice(0, 400) });
     const data = await r.json();
     let reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim() || "";
+    let heard = "";
+    const hm = reply.match(/^\s*<<([\s\S]*?)>>\s*/);
+    if (hm) { heard = hm[1].trim(); reply = reply.slice(hm[0].length).trim(); }
+    if (au && !heard && !reply) return res.status(200).json({ reply: "", heard: "" });
     const m = reply.match(/\[\[LEAD\|([^\]]*)\]\]/);
     if (m) {
       reply = reply.replace(m[0], "").trim();
       const [name, phone, email, business, want] = m[1].split("|").map(x => (x || "-").trim().slice(0, 300));
       await sendLead({ name, phone, email, business, want, lang: body.lang });
     }
-    return res.status(200).json({ reply });
+    return res.status(200).json({ reply, heard });
   } catch (e) {
     console.error(e);
     if (e && e.name === "AbortError") return res.status(504).json({ error: "Timeout", detail: "Gemini took longer than 25 seconds to answer." });
