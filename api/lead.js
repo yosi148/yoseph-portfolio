@@ -11,9 +11,9 @@ export default async function handler(req, res) {
   if (!token || !chat) return res.status(500).json({ error: "Telegram not configured" });
   try {
     const b = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
-    const name = clip(b.name, 100), contact = clip(b.contact, 100), message = clip(b.message, 2000);
+    const name = clip(b.name, 100), contact = clip(b.contact, 100), message = clip(b.message, 3000), email = clip(b.email, 120);
     if (!name || !contact || !message) return res.status(400).json({ error: "Missing fields" });
-    const text = `🟡 <b>New client message</b>\n\n<b>Name:</b> ${esc(name)}\n<b>Phone / Telegram:</b> ${esc(contact)}\n<b>Language:</b> ${b.lang === "am" ? "Amharic" : "English"}\n\n${esc(message)}`;
+    const text = (b.kind === "deal" ? `🟢 <b>NEW DEAL from your AI assistant</b>` : `🟡 <b>New client message</b>`) + `\n\n<b>Name:</b> ${esc(name)}\n<b>Phone / Telegram:</b> ${esc(contact)}${email ? `\n<b>Email:</b> ${esc(email)}` : ""}\n<b>Language:</b> ${b.lang === "am" ? "Amharic" : "English"}\n\n${esc(message)}`;
     const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true })

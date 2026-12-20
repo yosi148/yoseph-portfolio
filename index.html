@@ -674,6 +674,28 @@ footer .soc svg{width:18px;height:18px}
   .y-arch{width:min(50vw,460px);height:50%;bottom:150px}.y-arch2{width:calc(min(50vw,460px) + 36px);height:calc(50% + 18px);bottom:150px}
   .z-title{font-size:28px!important}.z-go{font-size:16px;padding:13px 26px}
 }
+
+/* ---- deal form ---- */
+#deal{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;background:#0a0806cc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fade .3s}
+#deal[hidden]{display:none}
+.dl-card{width:min(440px,100%);max-height:calc(100svh - 40px);overflow-y:auto;background:linear-gradient(180deg,#1d150b,#0f0b07);border:1px solid #f1d28a55;border-radius:24px;padding:28px 24px 22px;text-align:left;box-shadow:0 40px 80px -20px #000,0 0 80px -30px #d4a64a88;animation:dlin .5s cubic-bezier(.2,.8,.2,1)}
+.dl-card[hidden]{display:none}
+@keyframes dlin{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.dl-badge{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f6dc98,#c9973d);color:#1a1206;font:700 22px var(--body);margin-bottom:14px;box-shadow:0 0 30px -4px #d4a64a}
+.dl-card h3{margin:0;font:700 24px/1.2 var(--disp);color:#fffaf0}
+.dl-sub{margin:8px 0 14px;color:#d9cfbd;font-size:14.5px;line-height:1.55}
+.dl-sum{font-size:13px;color:#f1d28a;background:#f1d28a12;border:1px solid #f1d28a33;border-radius:12px;padding:10px 12px;margin-bottom:14px;line-height:1.5}
+.dl-sum:empty{display:none}
+#deal label{display:block;margin-top:10px}
+#deal label span{display:block;font-size:12.5px;color:#cbbf9f;margin-bottom:6px;letter-spacing:.02em}
+#deal input{width:100%;min-height:48px;border-radius:12px;border:1px solid #f5efe333;background:#ffffff0a;color:#fffaf0;padding:0 14px;font:16px var(--body)}
+#deal input:focus{outline:none;border-color:#f1d28a;box-shadow:0 0 0 3px #f1d28a33}
+#deal input[aria-invalid=true]{border-color:#ff8a7a}
+.dl-e{display:block;min-height:16px;color:#ff9d8f;font-size:12.5px;margin-top:4px}
+.dl-go{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#d4a64a);color:#1a1206;font:700 16px var(--body);cursor:pointer}
+.dl-go:disabled{opacity:.6}
+.dl-x{display:block;margin:10px auto 0;background:none;border:0;color:#cbbf9f;font-size:13.5px;text-decoration:underline;cursor:pointer;min-height:40px}
+.dl-done{text-align:center}.dl-done .dl-badge{margin:0 auto 14px}
 </style>
 </head>
 <body class="lock">
@@ -831,6 +853,20 @@ footer .soc svg{width:18px;height:18px}
     </g>
   </svg>
 </button>
+<div id="deal" role="dialog" aria-modal="true" aria-labelledby="dl-h" hidden>
+  <form class="dl-card" id="dl-form" novalidate>
+    <div class="dl-badge" aria-hidden="true">✓</div>
+    <h3 id="dl-h"></h3>
+    <p class="dl-sub" id="dl-sub"></p>
+    <div class="dl-sum" id="dl-sum"></div>
+    <label><span id="dl-ln"></span><input id="dl-name" autocomplete="name" required></label><small class="dl-e" id="dl-en"></small>
+    <label><span id="dl-lp"></span><input id="dl-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXX" required></label><small class="dl-e" id="dl-ep"></small>
+    <label><span id="dl-lm"></span><input id="dl-email" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com" required></label><small class="dl-e" id="dl-ee"></small>
+    <button class="dl-go" type="submit" id="dl-go"></button>
+    <button class="dl-x" type="button" id="dl-x"></button>
+  </form>
+  <div class="dl-card dl-done" id="dl-done" hidden><div class="dl-badge" aria-hidden="true">✓</div><h3 id="dl-th"></h3><p class="dl-sub" id="dl-tp"></p><button class="dl-go" type="button" id="dl-ok"></button></div>
+</div>
 <div id="ai" role="dialog" aria-modal="true" aria-label="Voice assistant" data-s="idle">
   <div class="vh"><b data-i="ain">Yoseph's assistant</b><small data-i="ais">Live voice · English & Amharic</small></div>
   <div class="orbv" aria-hidden="true"><i></i><i></i><i></i><div class="core"></div></div>
@@ -1094,17 +1130,45 @@ async function earStart(){if(!navigator.mediaDevices||!window.AudioContext&&!win
             st('listening');$('v-you').textContent='…'}}
         else{E.above=0;E.floor=E.floor*.97+Math.min(rms,.05)*.03}}
       else{E.seg.push(x);E.dur+=dt;if(rms<thr*.6)E.sil+=dt;else{E.sil=0;E.voiced+=dt}
-        if(E.sil>=750||E.dur>15000){E.talk=false;E.above=0;const seg=E.seg;E.seg=[];
+        if(E.sil>=600||E.dur>15000){E.talk=false;E.above=0;const seg=E.seg;E.seg=[];
           if(E.voiced>=280){const b64=wavB64(seg,sr);turn('',b64)}else if(!busy&&!saying)st('listening')}}};
     return true}catch(e){return false}}
 function earStop(){if(!ear)return;try{ear.proc.onaudioprocess=null;ear.stream.getTracks().forEach(t=>t.stop());ear.ctx.close()}catch(e){}ear=null}
+
+/* ---- deal form: shown when the client agrees ---- */
+const DT={en:{h:"Great, let's make it happen! 🎉",sub:"Leave your details and Yoseph will contact you soon to finalize everything.",n:'Full name',p:'Phone number',m:'Email',go:'Send to Yoseph',x:'Not now',en:'Please write your full name (first and last name).',ep:'Please enter a valid Ethiopian phone number, e.g. 0911 234 567.',ee:'Please enter a valid email, e.g. name@gmail.com.',th:n=>`Thank you, ${n}! 🙏`,tp:'Yoseph has your details and will contact you very soon. Welcome aboard!',ok:'Done',say:n=>`Thank you ${n}! Yoseph will contact you very soon.`,fail:'Could not send right now. Please message Yoseph on Telegram: @hustlerdesigns',sending:'Sending…'},
+ am:{h:'በጣም ጥሩ! እንጀምር 🎉',sub:'መረጃዎን ይተዉ፤ ዮሴፍ በቅርቡ ያገኝዎታል።',n:'ሙሉ ስም',p:'ስልክ ቁጥር',m:'ኢሜይል',go:'ለዮሴፍ ይላኩ',x:'አሁን አይደለም',en:'እባክዎ ሙሉ ስምዎን ይጻፉ (ስም እና የአባት ስም)።',ep:'እባክዎ ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ፤ ለምሳሌ 0911 234 567።',ee:'እባክዎ ትክክለኛ ኢሜይል ያስገቡ፤ ለምሳሌ name@gmail.com።',th:n=>`እናመሰግናለን ${n}! 🙏`,tp:'ዮሴፍ መረጃዎን አግኝቷል፤ በቅርቡ ያገኝዎታል። እንኳን ደህና መጡ!',ok:'እሺ',say:n=>`እናመሰግናለን ${n}! ዮሴፍ በቅርቡ ያገኝዎታል።`,fail:'አሁን መላክ አልተቻለም። እባክዎ ዮሴፍን በቴሌግራም ያግኙ፦ @hustlerdesigns',sending:'እየተላከ ነው…'}};
+let dealInfo=null,dealMutedBefore=false;
+function dealOpen(info){dealInfo=info||{};const t=DT[VL];
+  $('dl-h').textContent=t.h;$('dl-sub').textContent=t.sub;$('dl-ln').textContent=t.n;$('dl-lp').textContent=t.p;$('dl-lm').textContent=t.m;$('dl-go').textContent=t.go;$('dl-x').textContent=t.x;$('dl-ok').textContent=t.ok;
+  $('dl-sum').textContent=[dealInfo.need,dealInfo.price].filter(x=>x&&x!=='-').join(' · ');
+  ['dl-en','dl-ep','dl-ee'].forEach(i=>$(i).textContent='');['dl-name','dl-phone','dl-email'].forEach(i=>$(i).removeAttribute('aria-invalid'));
+  $('dl-form').hidden=false;$('dl-done').hidden=true;$('deal').hidden=false;dealMutedBefore=muted;muted=true;setTimeout(()=>$('dl-name').focus(),350)}
+function dealClose(){$('deal').hidden=true;muted=dealMutedBefore;if(live&&!muted&&!ear)listen()}
+const okName=v=>{const w=v.trim().split(/\s+/).filter(x=>/^[\p{L}][\p{L}'’.-]+$/u.test(x));return w.length>=2&&w.length===v.trim().split(/\s+/).length};
+const okPhone=v=>{const d=v.replace(/[\s()-]/g,'');const m=d.match(/^(?:\+?251|0)?([79]\d{8})$/);return m?'+251'+m[1]:null};
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
+$('dl-form').onsubmit=async e=>{e.preventDefault();const t=DT[VL],n=$('dl-name').value,p=$('dl-phone').value,m=$('dl-email').value;let bad=null;
+  const set=(id,eid,ok,msg)=>{$(id).setAttribute('aria-invalid',!ok);$(eid).textContent=ok?'':msg;if(!ok&&!bad)bad=id};
+  const ph=okPhone(p);set('dl-name','dl-en',okName(n),t.en);set('dl-phone','dl-ep',!!ph,t.ep);set('dl-email','dl-ee',okMail(m),t.ee);
+  if(bad){$(bad).focus();return}
+  const go=$('dl-go');go.disabled=true;go.textContent=t.sending;
+  const said=hist.filter(x=>x.role==='user'&&x.text).map(x=>'• '+x.text).slice(-12).join('\n');
+  const msg=`Business: ${dealInfo.business||'-'}\nNeeds: ${dealInfo.need||'-'}\nAgreed: ${dealInfo.price||'-'}\n\nWhat the client said:\n${said||'-'}`;
+  try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'deal',name:n.trim(),contact:ph,email:m.trim(),message:msg,lang:VL})});if(!r.ok)throw 0;
+    const first=n.trim().split(/\s+/)[0];$('dl-th').textContent=t.th(first);$('dl-tp').textContent=t.tp;$('dl-form').hidden=true;$('dl-done').hidden=false;
+    hist.push({role:'model',text:'(The client sent their details through the form. Thank them; Yoseph will contact them.)'});
+    if(live)speakOut(t.say(first))}
+  catch(x){$('dl-ee').textContent=t.fail}
+  finally{go.disabled=false;go.textContent=t.go}};
+$('dl-x').onclick=dealClose;$('dl-ok').onclick=dealClose;
 async function turn(q,audio){busy=true;st('thinking');$('v-err').textContent='';$('v-you').textContent=audio?'…':q;const me={role:'user',text:q};hist.push(me);let a,ans=null;
   const ctl=new AbortController();ctlNow=ctl;const tm=setTimeout(()=>ctl.abort(),25000);
-  try{const r=await fetch('/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-8),lang:VL,voice:true,audio:audio?{mime:'audio/wav',data:audio}:undefined})});clearTimeout(tm);
+  try{const r=await fetch('/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-30),lang:VL,voice:true,audio:audio?{mime:'audio/wav',data:audio}:undefined})});clearTimeout(tm);
     let d={};try{d=await r.json()}catch(x){}
     if(!r.ok){$('v-err').textContent='⚠ '+(d.detail||d.error||('Error '+r.status));throw new Error(r.status===404?'off':'err')}
     if(audio){if(!d.heard&&!String(d.reply||'').trim()){hist=hist.filter(x=>x!==me);if(ctlNow===ctl){ctlNow=null;busy=false;st('listening')}return}me.text=d.heard||'(voice message)';$('v-you').textContent=d.heard||''}
-    a=String(d.reply||'').trim()||VT[VL].err;ans={role:'model',text:a};hist.push(ans);const nl=/[\u1200-\u137F]/.test(a)?'am':'en';if(nl!==VL)setVL(nl)}
+    a=String(d.reply||'').trim()||VT[VL].err;ans={role:'model',text:a};if(d.deal)setTimeout(()=>dealOpen(d.deal),400);hist.push(ans);const nl=/[\u1200-\u137F]/.test(a)?'am':'en';if(nl!==VL)setVL(nl)}
   catch(e){clearTimeout(tm);if(ctlNow!==ctl){hist=hist.filter(x=>x!==me);return}   // replaced by a newer question
     if(!$('v-err').textContent)$('v-err').textContent='⚠ '+(e.name==='AbortError'?'No answer in time. Check your internet and try again.':e.message==='off'?'Assistant server not found':'Network problem');a=e.message==='off'?VT[VL].off:VT[VL].err;hist=hist.filter(x=>x!==me)}
   if(ctlNow!==ctl){hist=hist.filter(x=>x!==me&&x!==ans);return}ctlNow=null;busy=false;
@@ -1112,7 +1176,7 @@ async function turn(q,audio){busy=true;st('thinking');$('v-err').textContent='';
 async function start(){setVL(L);$('v-text').placeholder=VT[VL].typeq;$('v-err').textContent='';ai.classList.add('on');document.body.style.overflow='hidden';hist=[];$('v-you').textContent='';
   if(!SR&&!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('v-cap').textContent=VT[VL].hi;$('v-err').textContent=VT[VL].nomic;st('idle','');return}
   live=true;fetch('/api/chat').catch(()=>{});if(!(await earStart()))listen();await speakOut(VT[VL].hi);if(live&&!busy)st('listening')}
-function stop(){live=false;earStop();clearTimeout(silT);try{rec&&rec.abort()}catch(e){}rec=null;if(ctlNow){try{ctlNow.abort()}catch(e){}ctlNow=null}busy=false;hush();ai.classList.remove('on');document.body.style.overflow='';st('idle','')}
+function stop(){live=false;earStop();$('deal').hidden=true;clearTimeout(silT);try{rec&&rec.abort()}catch(e){}rec=null;if(ctlNow){try{ctlNow.abort()}catch(e){}ctlNow=null}busy=false;hush();ai.classList.remove('on');document.body.style.overflow='';st('idle','')}
 $('buddy').onclick=start;
 $('v-form').onsubmit=e=>{e.preventDefault();const t=$('v-text').value.trim();if(!t)return;$('v-text').value='';if(ctlNow){const c=ctlNow;ctlNow=null;busy=false;try{c.abort()}catch(x){}}hush();turn(t)};
 document.querySelector('.orbv').onclick=()=>{if(!busy&&SR){live=true;muted=false;$('v-mute').setAttribute('aria-pressed',false);listen()}};
