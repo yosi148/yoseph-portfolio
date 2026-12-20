@@ -114,29 +114,35 @@ export default async function handler(req, res) {
     if (!contents.length || contents[contents.length - 1].role !== "user")
       return res.status(400).json({ error: "No question" });
 
-    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 25000);
-    const call = (LVL, M = MODEL) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${M}:generateContent`, {
-      method: "POST", signal: ctl.signal,
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Answer fast and simple: ONE short sentence, two at most, under 25 words. Ask at most one question. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + (body.lang === "am" ? "\nThe visitor chose Amharic: reply in Amharic." : "") }] },
-        contents,
-        generationConfig: LVL ? { maxOutputTokens: body.voice ? 800 : 2048, thinkingConfig: { thinkingLevel: LVL } } : { maxOutputTokens: body.voice ? 300 : 2048, thinkingConfig: { thinkingBudget: 0 } }
-      })
-    });
-    // Busy-proof: retry, then fall back to backup models so the visitor always gets an answer
-    const busy = st => st === 429 || st === 500 || st === 503 || st === 504;
-    let r = body.voice ? await call(null, VOICE_MODEL) : await call("low");
-    if (!r.ok && body.voice) r = await call("minimal");
-    if (!r.ok && body.voice && r.status === 400) r = await call("low");
-    if (!r.ok && busy(r.status)) { await new Promise(x => setTimeout(x, 500)); r = await call("low"); }
-    for (const B of BACKUPS.filter(b => !(body.voice && b === VOICE_MODEL))) { if (r.ok || !(busy(r.status) || r.status === 404 || r.status === 400)) break; try { r = await call(null, B); } catch (e) {} }
-    clearTimeout(timer);
-    if (!r.ok) {
-      const t = await r.text(); console.error(t);
-      let detail = t; try { detail = JSON.parse(t).error.message; } catch (e) {}
-      return res.status(502).json({ error: "Gemini error", detail: `${r.status} ${String(detail).slice(0, 200)}` });
+    const sys = SYSTEM + (body.voice ? "\n\nVOICE MODE: your reply will be spoken aloud in a live voice conversation. Answer fast and simple: ONE short sentence, two at most, under 25 words. Ask at most one question. No symbols, emojis, links or lists. Say the Telegram username as 'hustler designs'." : "") + (body.lang === "am" ? "\nThe visitor chose Amharic: reply in Amharic." : "");
+    const max = body.voice ? 400 : 2048;
+    const cfg = t => t === "off" ? { maxOutputTokens: max, thinkingConfig: { thinkingBudget: 0 } } : t ? { maxOutputTokens: t === "low" ? 2048 : 800, thinkingConfig: { thinkingLevel: t } } : { maxOutputTokens: max };
+    const call = async (M, t, ms) => {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
+      try {
+        return await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${M}:generateContent`, {
+          method: "POST", signal: ctl.signal,
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig: cfg(t) })
+        });
+      } catch (e) { return { ok: false, status: e.name === "AbortError" ? 408 : 0, text: async () => (e.name === "AbortError" ? "timeout" : String(e.message || e)) }; }
+      finally { clearTimeout(tm); }
+    };
+    // Try a chain of models until one answers (busy, timeout, or unknown model -> next one)
+    const plan = body.voice
+      ? [[VOICE_MODEL, "off", 6000], [VOICE_MODEL, null, 6000], [MODEL, "minimal", 8000], ...BACKUPS.filter(b => b !== VOICE_MODEL).map(b => [b, null, 8000])]
+      : [[MODEL, "low", 12000], ...BACKUPS.map(b => [b, null, 9000])];
+    const t0 = Date.now(), errs = [];
+    let r = null;
+    for (const [M, t, ms] of plan) {
+      if (Date.now() - t0 > 22000) break;
+      r = await call(M, t, Math.min(ms, 24000 - (Date.now() - t0)));
+      if (r.ok) break;
+      const txt = await r.text(); let d = txt; try { d = JSON.parse(txt).error.message; } catch (e) {}
+      errs.push(`${M}: ${r.status} ${String(d).slice(0, 90)}`); console.error(M, r.status, txt.slice(0, 300));
+      if (r.status === 401 || r.status === 403) break;   // key problem: no point trying others
     }
+    if (!r || !r.ok) return res.status(502).json({ error: "Gemini error", detail: errs.join(" | ").slice(0, 400) });
     const data = await r.json();
     let reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim() || "";
     const m = reply.match(/\[\[LEAD\|([^\]]*)\]\]/);
