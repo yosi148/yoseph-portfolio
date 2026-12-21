@@ -720,8 +720,9 @@ footer .soc svg{width:18px;height:18px}
 #ai[data-s=thinking] .orbv .eye{animation:none;transform:translate(3px,-3px)}
 #ai[data-s=thinking] .aglow{opacity:.6}
 #ai[data-s=speaking] .orbv .smile{opacity:0}
-#ai[data-s=speaking] .orbv .mouth{opacity:1;animation:mtalk .22s ease-in-out infinite alternate}
-@keyframes mtalk{from{transform:scaleY(.35)}to{transform:scaleY(1.1)}}
+#ai[data-s=speaking] .orbv .mouth{opacity:1;animation:mtalk .62s ease-in-out infinite}
+@keyframes mtalk{0%{transform:scaleY(.28) scaleX(1.02)}14%{transform:scaleY(1) scaleX(.9)}28%{transform:scaleY(.5) scaleX(.98)}42%{transform:scaleY(.92) scaleX(.92)}58%{transform:scaleY(.34) scaleX(1)}72%{transform:scaleY(.8) scaleX(.95)}86%{transform:scaleY(.42)}100%{transform:scaleY(.6) scaleX(.98)}}
+#ai[data-s=speaking].g2 .orbv .mouth{animation-duration:.5s}
 #ai[data-s=speaking] .aglow{transform:scale(1.08)}
 #ai[data-s=speaking] .orbv .body{animation:bob .9s ease-in-out infinite}
 .vstate{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:5px 14px;border-radius:999px;background:#f1d28a14;border:1px solid #f1d28a33;font:600 12.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
@@ -766,6 +767,23 @@ footer .soc svg{width:18px;height:18px}
 #ai.yay .orbv .armR{animation:none;transform:rotate(-150deg)}#ai.yay .orbv .armL{animation:none;transform:rotate(150deg)}
 @keyframes yay{50%{transform:translateY(-22px) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){.orbv *{animation:none!important}}
+
+/* ---- credit-out hand-off cards (mascot presents Telegram + phone) ---- */
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end}
+#handoff{position:absolute;inset:0;pointer-events:none;display:none}
+#ai.handoff #handoff{display:block}
+.hcard{position:absolute;top:60%;display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:14px;max-width:42%;background:#15110bf2;border:1px solid #f1d28a66;box-shadow:0 12px 30px -8px #000,0 0 22px -10px #d4a64a;text-decoration:none;pointer-events:auto;animation:hcin .55s cubic-bezier(.3,1.5,.5,1) both}
+.hc-call{animation-delay:.12s}
+.hc-tg{right:62%}
+.hc-call{left:62%}
+.hc-top{font:700 9.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f1d28a}
+.hc-row{display:flex;align-items:center;gap:6px;color:#fffaf0;font:600 13px var(--body);white-space:nowrap}
+.hc-row svg{width:16px;height:16px;flex:none;color:#f1d28a}
+@keyframes hcin{from{opacity:0;transform:translateY(12px) scale(.88)}}
+#ai.handoff .orbv .armL{animation:none;transform:rotate(135deg)}
+#ai.handoff .orbv .armR{animation:none;transform:rotate(-135deg)}
+#ai.handoff .orbv .body{animation:bob 2.4s ease-in-out infinite}
+@media(max-width:640px){.hc-tg{right:58%}.hc-call{left:58%}.hc-row{font-size:11.5px}.hcard{padding:6px 8px}.hc-row svg{width:13px;height:13px}.hc-top{font-size:9px}}
 </style>
 </head>
 <body class="lock">
@@ -939,7 +957,7 @@ footer .soc svg{width:18px;height:18px}
 </div>
 <div id="ai" role="dialog" aria-modal="true" aria-label="Voice assistant" data-s="idle">
   <div class="vh"><b data-i="ain">Yoseph's assistant</b><small data-i="ais">Live voice · English & Amharic</small></div>
-  <div class="orbv" aria-hidden="true"><div class="aglow"></div><span class="aw aw-l"><i></i><i></i><i></i></span><span class="aw aw-r"><i></i><i></i><i></i></span><svg class="am" viewBox="0 0 100 124" aria-hidden="true">
+  <div class="stage"><div class="orbv" aria-hidden="true"><div class="aglow"></div><span class="aw aw-l"><i></i><i></i><i></i></span><span class="aw aw-r"><i></i><i></i><i></i></span><svg class="am" viewBox="0 0 100 124" aria-hidden="true">
     <defs><linearGradient id="ab1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e2b04c"/><stop offset="1" stop-color="#9a6414"/></linearGradient>
     <linearGradient id="ab2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".4"/></linearGradient></defs>
     <ellipse cx="50" cy="120" rx="26" ry="4" fill="#000" opacity=".35"/>
@@ -958,6 +976,11 @@ footer .soc svg{width:18px;height:18px}
       <circle cx="30" cy="80" r="4" fill="#ff8a5c" opacity=".45"/><circle cx="70" cy="80" r="4" fill="#ff8a5c" opacity=".45"/>
     </g></g>
   </svg></div>
+  <div id="handoff">
+    <a id="hc-tg" class="hcard hc-tg" target="_blank" rel="noopener"><span class="hc-top" id="hc-tg-top">Telegram</span><span class="hc-row"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.4-.9.4l.3-4.7L18.2 6c.3-.3-.1-.5-.6-.2L7.3 12.6l-4.5-1.4c-1-.3-1-1 .2-1.5l17.6-6.8c.8-.3 1.5.2 1.3 1.4z"/></svg><b id="hc-tg-v">@hustlerdesigns</b></span></a>
+    <a id="hc-call" class="hcard hc-call"><span class="hc-top" id="hc-call-top">Call</span><span class="hc-row"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg><b id="hc-call-v">0954 121 276</b></span></a>
+  </div>
+  </div>
   <div class="vstate" id="v-state" role="status"></div>
   <div class="cap you" id="v-you"></div>
   <div class="cap" id="v-cap" aria-live="polite"></div>
@@ -1259,7 +1282,7 @@ async function dealSubmit(silent){if(dealSent||dealSending)return;const t=DT[VL]
 $('dl-form').onsubmit=e=>{e.preventDefault();dealSubmit(false)};
 ['dl-name','dl-phone','dl-email'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(dealAT);dealAT=setTimeout(()=>dealSubmit(true),900)}));
 $('dl-x').onclick=dealClose;$('dl-ok').onclick=dealClose;
-async function turn(q,audio){busy=true;st('thinking');$('v-err').textContent='';$('v-you').textContent=audio?'…':q;const me={role:'user',text:q};hist.push(me);let a,ans=null;
+async function turn(q,audio){busy=true;ai.classList.remove('handoff');st('thinking');$('v-err').textContent='';$('v-you').textContent=audio?'…':q;const me={role:'user',text:q};hist.push(me);let a,ans=null;
   const ctl=new AbortController();ctlNow=ctl;const tm=setTimeout(()=>ctl.abort(),25000);
   try{const r=await fetch('/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-30),lang:VL,voice:true,audio:audio?{mime:'audio/wav',data:audio}:undefined})});clearTimeout(tm);
     let d={};try{d=await r.json()}catch(x){}
@@ -1267,10 +1290,13 @@ async function turn(q,audio){busy=true;st('thinking');$('v-err').textContent='';
     if(audio){if(!d.heard&&!String(d.reply||'').trim()){hist=hist.filter(x=>x!==me);if(ctlNow===ctl){ctlNow=null;busy=false;st('listening')}return}me.text=d.heard||'(voice message)';$('v-you').textContent=d.heard||''}
     a=String(d.reply||'').trim()||VT[VL].err;ans={role:'model',text:a};if(d.deal){ai.classList.add('yay');setTimeout(()=>ai.classList.remove('yay'),2000);setTimeout(()=>dealOpen(d.deal),1400)}hist.push(ans);const nl=/[\u1200-\u137F]/.test(a)?'am':'en';if(nl!==VL)setVL(nl)}
   catch(e){clearTimeout(tm);if(ctlNow!==ctl){hist=hist.filter(x=>x!==me);return}   // replaced by a newer question
-    a=e.message==='off'?VT[VL].off:VT[VL].err;hist=hist.filter(x=>x!==me)}
+    a=e.message==='off'?VT[VL].off:VT[VL].err;ai.classList.add('handoff');hist=hist.filter(x=>x!==me)}
   if(ctlNow!==ctl){hist=hist.filter(x=>x!==me&&x!==ans);return}ctlNow=null;busy=false;
   await speakOut(a);if(live&&!saying&&!busy)st(muted?'idle':'listening',muted?VT[VL].muted:undefined);else if(!live)st('idle','')}
-async function start(){setVL(L);$('v-text').placeholder=VT[VL].typeq;$('v-err').textContent='';ai.classList.add('on');document.body.style.overflow='hidden';hist=[];reported=false;$('v-you').textContent='';
+function setHandoff(){var tg=LINKS.telegram||'hustlerdesigns';$('hc-tg').href='https://t.me/'+tg;$('hc-tg-v').textContent='@'+tg;
+  var ph=(LINKS.whatsapp||'251954121276').replace(/[^0-9]/g,'');$('hc-call').href='tel:+'+ph;$('hc-call-v').textContent='0'+ph.replace(/^251/,'').replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3')}
+setHandoff();
+async function start(){setVL(L);ai.classList.remove('handoff');$('v-text').placeholder=VT[VL].typeq;$('v-err').textContent='';ai.classList.add('on');document.body.style.overflow='hidden';hist=[];reported=false;$('v-you').textContent='';
   if(!SR&&!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('v-cap').textContent=VT[VL].hi;$('v-err').textContent=VT[VL].nomic;st('idle','');return}
   live=true;ai.classList.add('wave');setTimeout(()=>ai.classList.remove('wave'),2300);if(!(await earStart()))listen();await speakOut(VT[VL].hi);if(live&&!busy)st('listening')}
 let reported=false;
