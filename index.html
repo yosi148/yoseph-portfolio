@@ -742,11 +742,13 @@ footer .soc svg{width:18px;height:18px}
 .vstate:empty{visibility:hidden}
 .vstate::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 #ai[data-s=listening] .vstate::before{animation:ping 1.2s infinite}
-.cap{width:min(560px,100%);max-width:none;min-height:4.4em;margin:0 auto;font:500 clamp(17px,2vw,20px)/1.5 var(--body);color:#fffaf0;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
-.cap.you{min-height:1.6em;font:400 14.5px/1.5 var(--body);color:#cbbf9f;font-style:normal}
+.cap{width:min(560px,100%);max-width:none;min-height:2.6em;margin:0 auto;font:500 clamp(17px,2vw,20px)/1.5 var(--body);color:#fffaf0;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+.cap.you{min-height:0;font:400 14.5px/1.5 var(--body);color:#cbbf9f;font-style:normal}
 .cap.you:not(:empty)::before{content:"“"}.cap.you:not(:empty)::after{content:"”"}
 .verr{font-size:13px;line-height:1.45;max-width:520px;text-align:center}
-@media(max-width:640px){.orbv{width:min(42vw,170px,24svh)}.cap{font-size:17px;min-height:4.6em}.aw-l{right:calc(100% + 2px)}.aw-r{left:calc(100% + 2px)}}
+@media(max-width:640px){.orbv{width:min(42vw,170px,24svh)}.cap{font-size:17px;min-height:2.6em}
+#v-cap{max-height:32vh;overflow-y:auto;scrollbar-width:thin}
+#v-you{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.aw-l{right:calc(100% + 2px)}.aw-r{left:calc(100% + 2px)}}
 
 /* ---- human gestures ---- */
 .orbv .armL,.orbv .armR{transform-box:view-box;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
@@ -797,6 +799,11 @@ footer .soc svg{width:18px;height:18px}
 #ai.handoff .orbv .armR{animation:none;transform:rotate(-135deg)}
 #ai.handoff .orbv .body{animation:bob 2.4s ease-in-out infinite}
 @media(max-width:640px){.hc-tg{right:58%}.hc-call{left:58%}.hc-row{font-size:11.5px}.hcard{padding:6px 8px}.hc-row svg{width:13px;height:13px}.hc-top{font-size:9px}}
+
+/* assistant caption: flows in the column, long replies scroll in their own box */
+#ai .cap{position:static;max-width:560px;width:min(560px,100%);margin:0 auto}
+#v-cap{max-height:34vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+#v-you{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
 </style>
 </head>
 <body class="lock">
