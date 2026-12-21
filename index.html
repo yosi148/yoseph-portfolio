@@ -1220,8 +1220,8 @@ async function geminiVoice(t,lg){const ctl=new AbortController(),tm=setTimeout((
   if(!r.ok)throw new Error('tts');return URL.createObjectURL(await r.blob())}
 function speakOut(t){return new Promise(async res=>{$('v-cap').textContent=t;ai.classList.toggle('g2',Math.random()<.5);hush();sayDone=res;saying=t;st('speaking');
   const am=/[\u1200-\u137F]/.test(t),done=()=>{if(sayDone===res){sayDone=null;saying='';quietUntil=Date.now()+900;if(rec)try{rec.abort()}catch(x){}res()}};
-  const fv=!am&&window.speechSynthesis?voiceFor('en'):null;
-  if((am||!fv)&&ttsOK){try{const url=await geminiVoice(t,am?'am':'en');if(sayDone!==res)return;player=new Audio(url);player.onended=player.onerror=done;await player.play();return}catch(e){if(e.message==='tts')ttsOK=false}}
+  const fv=window.speechSynthesis?voiceFor(am?'am':'en'):null;
+  if(ttsOK){try{const url=await geminiVoice(t,am?'am':'en');if(sayDone!==res)return;player=new Audio(url);player.onended=player.onerror=done;await player.play();return}catch(e){if(e.message==='tts')ttsOK=false}}
   if(sayDone!==res)return;
   if(!window.speechSynthesis){done();return}
   try{const u=new SpeechSynthesisUtterance(t);u.lang=am?'am-ET':'en-US';const v=voiceFor(am?'am':'en');if(v)u.voice=v;else u.pitch=1.25;u.rate=1.08;
