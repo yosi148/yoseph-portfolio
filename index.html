@@ -783,22 +783,19 @@ footer .soc svg{width:18px;height:18px}
 @keyframes yay{50%{transform:translateY(-22px) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){.orbv *{animation:none!important}}
 
-/* ---- credit-out hand-off cards (mascot presents Telegram + phone) ---- */
+/* ---- credit-out hand-off cards: a clean, centered row under the mascot ---- */
 .stage{position:relative;display:flex;justify-content:center;align-items:flex-end}
-#handoff{position:absolute;inset:0;pointer-events:none;display:none}
-#ai.handoff #handoff{display:block}
-.hcard{position:absolute;top:60%;display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:14px;max-width:42%;background:#15110bf2;border:1px solid #f1d28a66;box-shadow:0 12px 30px -8px #000,0 0 22px -10px #d4a64a;text-decoration:none;pointer-events:auto;animation:hcin .55s cubic-bezier(.3,1.5,.5,1) both}
-.hc-call{animation-delay:.12s}
-.hc-tg{right:62%}
-.hc-call{left:62%}
+#handoff{display:none;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap;width:min(560px,100%);margin:4px auto 0}
+#ai.handoff #handoff{display:flex}
+.hcard{display:flex;flex-direction:column;gap:2px;padding:9px 16px;border-radius:14px;background:#15110bf2;border:1px solid #f1d28a66;box-shadow:0 10px 26px -10px #000,0 0 20px -12px #d4a64a;text-decoration:none;animation:hcin .5s cubic-bezier(.3,1.5,.5,1) both}
+.hc-call{animation-delay:.1s}
 .hc-top{font:700 9.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f1d28a}
-.hc-row{display:flex;align-items:center;gap:6px;color:#fffaf0;font:600 13px var(--body);white-space:nowrap}
+.hc-row{display:flex;align-items:center;gap:7px;color:#fffaf0;font:600 14px var(--body);white-space:nowrap}
 .hc-row svg{width:16px;height:16px;flex:none;color:#f1d28a}
-@keyframes hcin{from{opacity:0;transform:translateY(12px) scale(.88)}}
-#ai.handoff .orbv .armL{animation:none;transform:rotate(135deg)}
-#ai.handoff .orbv .armR{animation:none;transform:rotate(-135deg)}
-#ai.handoff .orbv .body{animation:bob 2.4s ease-in-out infinite}
-@media(max-width:640px){.hc-tg{right:58%}.hc-call{left:58%}.hc-row{font-size:11.5px}.hcard{padding:6px 8px}.hc-row svg{width:13px;height:13px}.hc-top{font-size:9px}}
+@keyframes hcin{from{opacity:0;transform:translateY(10px) scale(.92)}}
+#ai.handoff .orbv .armL{animation:none;transform:rotate(120deg)}
+#ai.handoff .orbv .armR{animation:none;transform:rotate(-120deg)}
+@media(max-width:360px){.hc-row{font-size:12.5px}.hcard{padding:8px 12px}}
 
 /* assistant caption: flows in the column, long replies scroll in their own box */
 #ai .cap{position:static;max-width:560px;width:min(560px,100%);margin:0 auto}
@@ -996,10 +993,10 @@ footer .soc svg{width:18px;height:18px}
       <circle cx="30" cy="80" r="4" fill="#ff8a5c" opacity=".45"/><circle cx="70" cy="80" r="4" fill="#ff8a5c" opacity=".45"/>
     </g></g>
   </svg></div>
+  </div>
   <div id="handoff">
     <a id="hc-tg" class="hcard hc-tg" target="_blank" rel="noopener"><span class="hc-top" id="hc-tg-top">Telegram</span><span class="hc-row"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.4-.9.4l.3-4.7L18.2 6c.3-.3-.1-.5-.6-.2L7.3 12.6l-4.5-1.4c-1-.3-1-1 .2-1.5l17.6-6.8c.8-.3 1.5.2 1.3 1.4z"/></svg><b id="hc-tg-v">@hustlerdesigns</b></span></a>
     <a id="hc-call" class="hcard hc-call"><span class="hc-top" id="hc-call-top">Call</span><span class="hc-row"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg><b id="hc-call-v">0954 121 276</b></span></a>
-  </div>
   </div>
   <div class="vstate" id="v-state" role="status"></div>
   <div class="cap you" id="v-you"></div>
@@ -1221,8 +1218,8 @@ async function geminiVoice(t,lg){const ctl=new AbortController(),tm=setTimeout((
   if(!r.ok)throw new Error('tts');return URL.createObjectURL(await r.blob())}
 function speakOut(t){return new Promise(async res=>{$('v-cap').textContent=t;ai.classList.toggle('g2',Math.random()<.5);hush();sayDone=res;saying=t;st('speaking');
   const am=/[\u1200-\u137F]/.test(t),done=()=>{if(sayDone===res){sayDone=null;saying='';quietUntil=Date.now()+900;if(rec)try{rec.abort()}catch(x){}res()}};
-  const fv=window.speechSynthesis?voiceFor(am?'am':'en'):null;
-  if(ttsOK){try{const url=await geminiVoice(t,am?'am':'en');if(sayDone!==res)return;player=new Audio(url);player.onended=player.onerror=done;await player.play();return}catch(e){if(e.message==='tts')ttsOK=false}}
+  const fv=!am&&window.speechSynthesis?voiceFor('en'):null;
+  if((am||!fv)&&ttsOK){try{const url=await geminiVoice(t,am?'am':'en');if(sayDone!==res)return;player=new Audio(url);player.onended=player.onerror=done;await player.play();return}catch(e){if(e.message==='tts')ttsOK=false}}
   if(sayDone!==res)return;
   if(!window.speechSynthesis){done();return}
   try{const u=new SpeechSynthesisUtterance(t);u.lang=am?'am-ET':'en-US';const v=voiceFor(am?'am':'en');if(v)u.voice=v;else u.pitch=1.25;u.rate=1.08;
